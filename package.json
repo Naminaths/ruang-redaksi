@@ -1,0 +1,11 @@
+{
+  "scripts": {
+    "notes:sync": "bun scripts/buku-besar.mjs",
+    "test": "bun run --cwd apps/redaksi test",
+    "notes:check": "bun scripts/buku-besar.mjs --check",
+    "dev": "bun run --cwd apps/redaksi dev",
+    "build": "bun run --cwd apps/redaksi build"
+  },
+  "private": true,
+  "name": "ruang-redaksi-repository"
+}
