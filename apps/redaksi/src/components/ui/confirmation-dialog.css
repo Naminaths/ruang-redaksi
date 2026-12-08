@@ -1,0 +1,88 @@
+.rr-confirm-backdrop,
+.rr-confirm-position {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+}
+
+.rr-confirm-backdrop { background: rgb(15 36 43 / 46%); }
+.rr-confirm-position {
+  z-index: 101;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right))
+    max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+  pointer-events: none;
+}
+
+.rr-confirm-popup {
+  pointer-events: auto;
+  box-sizing: border-box;
+  max-height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0;
+}
+
+.rr-confirm-popup:focus { outline: none; }
+.rr-confirm-popup[data-form-width] {
+  --result-core: #287687;
+  --result-ink: #16525d;
+  --result-halo: #d5ece9;
+  --result-wash: #eaf6f4;
+  width: min(100%, 28rem);
+}
+.rr-confirm-popup .rr-confirm-heading {
+  padding: 1.75rem clamp(1.25rem, 5vw, 2rem) 1.25rem;
+  text-align: center;
+}
+.rr-confirm-popup .rr-confirm-form {
+  display: grid;
+  gap: .7rem;
+  margin: 0 clamp(1rem, 4vw, 1.5rem);
+  border-top: 1px solid var(--line);
+  padding: 1rem 0 1.25rem;
+  background: transparent;
+  min-width: 0;
+}
+.rr-confirm-form label { display: grid; gap: .35rem; font-weight: 600; }
+.rr-confirm-form :is(input, textarea) { width: 100%; min-width: 0; font-weight: 400; border-color: var(--control-border); }
+.rr-confirm-form textarea { resize: vertical; max-height: 42dvh; }
+.rr-confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  justify-content: flex-end;
+  align-items: center;
+}
+.rr-confirm-popup > .rr-confirm-actions { padding: 1.15rem 1.5rem 1.4rem; }
+.rr-confirm-form .rr-confirm-actions { margin-top: .35rem; }
+.rr-confirm-actions button { min-height: 44px; height: auto; white-space: normal; }
+.rr-confirm-popup .rr-confirm-error { margin: 0; color: #942c31; font-size: .92rem; }
+.rr-confirm-popup .rr-confirm-danger { color: #fff; background: #983735; border-color: #983735; }
+.rr-confirm-popup .rr-confirm-danger:hover { color: #fff; background: #802c2b; }
+@media (max-width: 480px) {
+  .rr-confirm-form .rr-confirm-actions button { flex: 1 1 auto; }
+  .rr-confirm-form :is(input, textarea, select) { scroll-margin-block: .75rem; }
+  .rr-confirm-form :is(input, textarea) { font-size: 1rem; }
+}
+
+.rr-confirm-popup:not([data-form-width]) > .rr-confirm-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .625rem;
+  margin-inline: 1.25rem;
+  border-top: 1px solid var(--line);
+  padding: 1rem 0 1.25rem;
+}
+.rr-confirm-popup:not([data-form-width]) .rr-confirm-actions button { min-width: 0; }
+
+@media (max-height: 540px) {
+  .rr-confirm-popup[data-form-width] .rr-confirm-heading { padding-block: 1rem .85rem; }
+  .rr-confirm-popup[data-form-width] .rr-result-mark {
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-bottom: 1rem;
+  }
+}

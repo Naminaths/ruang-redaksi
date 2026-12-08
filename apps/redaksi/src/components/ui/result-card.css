@@ -1,0 +1,121 @@
+/* Shared by action confirmations and save results. */
+.rr-result-card[data-result] {
+  --result-ink: #095c54;
+  --result-core: #198475;
+  --result-halo: #d6f1e7;
+  --result-wash: #eaf8f1;
+  width: min(100%, 23rem);
+  border: 1px solid var(--line);
+  border-radius: 1.35rem;
+  background: radial-gradient(ellipse 85% 68% at 50% 0, var(--result-wash), transparent),
+    var(--surface, white);
+  box-shadow: 0 20px 68px -18px rgb(17 55 59 / 30%), 0 3px 12px rgb(17 55 59 / 8%);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.rr-result-card[data-result="failure"] {
+  --result-ink: #954733;
+  --result-core: #c4654e;
+  --result-halo: #f6dfd5;
+  --result-wash: #fff1eb;
+}
+.rr-result-mark {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin: .75rem auto 1.4rem;
+  border-radius: 50%;
+  color: white;
+  background: linear-gradient(145deg, var(--result-core), var(--result-ink));
+  box-shadow: 0 0 0 7px var(--result-halo), inset 0 1px 1px rgb(255 255 255 / 28%);
+}
+.rr-outcome-mark > span { display: grid; grid-area: 1 / 1; place-items: center; }
+.rr-outgoing-icon { opacity: 0; }
+.rr-result-mark::before {
+  content: '';
+  position: absolute;
+  inset: -12px;
+  border: 1px solid var(--result-halo);
+  border-radius: inherit;
+}
+.rr-result-card .rr-result-title {
+  margin: 0;
+  font: inherit;
+  font-size: clamp(1.4rem, 4vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.17;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.rr-result-card .rr-result-description {
+  display: block;
+  margin: .5rem 0 0;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rr-result-mark:not(.rr-outcome-mark) { animation: rr-result-arrive .38s cubic-bezier(.2,.85,.28,1.16) both; }
+  .rr-result-mark::before { animation: rr-result-ring .55s ease-out both; }
+  .rr-result-card:is([data-result="success"], [data-result="failure"]) {
+    --result-pulse-duration: .55s;
+  }
+  .rr-result-card:is([data-result="confirm"], [data-result="success"], [data-result="failure"]) .rr-result-mark::before {
+    animation: rr-result-breathe var(--result-pulse-duration, 1.2s) ease-in-out infinite alternate;
+  }
+  .rr-result-card:is([data-result="confirm"], [data-result="success"], [data-result="failure"]) .rr-result-mark svg:not(.rr-outgoing-icon svg) {
+    animation: rr-result-icon var(--result-pulse-duration, 1.2s) ease-in-out infinite alternate;
+  }
+  .rr-result-card[data-result="saving"] .rr-result-mark svg :is(path, polyline, line) {
+    stroke-dasharray: 32;
+    animation: rr-result-draw .36s .12s ease-out both;
+  }
+}
+@keyframes rr-result-breathe {
+  from { opacity: .6; transform: scale(.92); }
+  to { opacity: 1; transform: scale(1.05); }
+}
+@keyframes rr-result-icon {
+  from { transform: scale(.96); }
+  to { transform: scale(1.04); }
+}
+@keyframes rr-result-arrive { from { opacity: 0; transform: scale(.76); } to { opacity: 1; transform: scale(1); } }
+@keyframes rr-result-ring { from { opacity: 0; transform: scale(.78); } to { opacity: 1; transform: scale(1); } }
+@keyframes rr-result-draw { from { stroke-dashoffset: 32; } to { stroke-dashoffset: 0; } }
+
+.rr-result-card[data-result="saving"] .rr-result-mark::before {
+  border-width: 2px;
+  border-top-color: var(--result-core);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rr-result-card[data-result="saving"] .rr-result-mark::before {
+    animation: rr-saving-orbit 1.25s linear infinite;
+  }
+}
+@keyframes rr-saving-orbit { to { transform: rotate(1turn); } }
+
+.rr-result-card:is([data-result="success"], [data-result="failure"]) {
+  position: relative;
+}
+.rr-result-countdown {
+  position: absolute;
+  inset-inline: 1.25rem;
+  bottom: .5rem;
+  height: 3px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--result-halo);
+  pointer-events: none;
+}
+.rr-result-countdown > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--result-core);
+  transform-origin: left center;
+  transform: scaleX(0);
+}

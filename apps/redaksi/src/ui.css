@@ -1,0 +1,34 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :where([data-slot="button"], [data-slot="badge"]) {
+    border: 0 solid var(--line);
+    background-color: transparent;
+  }
+  :where([data-slot="input"], [data-slot="textarea"], [data-slot="native-select"]) {
+    border-style: solid;
+    color: var(--ink);
+  }
+}
+
+@theme inline {
+  --color-background: white;
+  --color-foreground: var(--ink);
+  --color-primary: var(--accent);
+  --color-primary-foreground: white;
+  --color-secondary: #eeebfb;
+  --color-secondary-foreground: var(--ink);
+  --color-accent: #efedf8;
+  --color-accent-foreground: var(--ink);
+  --color-muted: var(--canvas);
+  --color-muted-foreground: var(--muted);
+  --color-destructive: #a63142;
+  --color-border: var(--line);
+  --color-input: #bcc3cf;
+  --color-ring: #7257d3;
+  --radius-md: 0.4375rem;
+}

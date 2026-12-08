@@ -1,6 +1,6 @@
 # PRD · Dashboard Tim Redaksi Pandangan Jogja
 
-**Versi 1.0 untuk perancangan · 30 November 2026**
+**Versi 1.1 · 8 Desember 2026.** Revisi atas rancangan 30 November menyelaraskan alur masuk dengan [keputusan akses tim](catatan/2026-12-08-ruang-kerja-tim.md).
 
 **Keputusan pengguna.** Dashboard Tim Redaksi akan dirancang dan dibangun dari nol di branch baru. Pengguna menginginkan tampilan yang bersih dan sederhana seperti dashboard Tim Studio, serta aplikasi yang dapat berjalan mandiri dari Redaksi lama. Dokumen ini menjabarkan usulan cakupan versi pertama, perilaku produk dan cara mengujinya. Implementasi serta rilis merupakan tahap berikutnya.
 
@@ -16,7 +16,7 @@ Reporter lapangan perlu mengetahui tugas berikutnya, melaporkan hambatan dan men
 | --- | --- |
 | Kode dan antarmuka | Branch baru memiliki titik masuk aplikasi, komponen, navigasi, gaya dan implementasi aturan editorial sendiri. Studio menjadi referensi visual. Setiap pustaka umum yang dipilih dideklarasikan sebagai dependensi aplikasi baru. |
 | Layanan dan data | Aplikasi memiliki antarmuka layanan, skema penyimpanan, inisialisasi data kosong dan konfigurasi sendiri. Semua alur MVP berjalan tanpa mengimpor modul Redaksi lama, memanggil API lamanya, membaca basis data lamanya atau mengambil data dari penyimpanan browser lama. |
-| Identitas dan portal | Pengguna masuk langsung ke Redaksi baru dengan akun Google yang terdaftar. Keanggotaan, peran dan sesi diperiksa oleh aplikasi baru. Redaksi dan Studio memiliki sesi dan penyimpanan masing-masing. Portal pemilih tim dapat menaut ke alamat masuk Redaksi baru saat siap. |
+| Identitas dan portal | Pengguna masuk terlebih dahulu dengan Google. Akun baru menunggu persetujuan tanpa akses ke data kerja. Pengelola memilih akun yang sudah masuk dan menetapkan profil timnya. Keanggotaan, peran dan sesi diperiksa oleh aplikasi baru. Redaksi dan Studio memiliki sesi dan penyimpanan masing-masing. Portal pemilih tim dapat menaut ke alamat masuk Redaksi baru saat siap. |
 | Menjalankan dan menguji | Instalasi, pengujian dan build menggunakan Bun serta lockfile Bun. Tim dapat menyiapkan admin pertama, anggota dan data contoh melalui prosedur aplikasi baru di lingkungan kosong. Pemeriksaan kemandirian ada pada uji 1 di bawah. |
 
 Pemilihan framework, basis data dan struktur folder berada pada tahap desain teknis. Riwayat Git boleh berada di repository yang sama. Pemindahan akun atau arsip liputan lama, bila dibutuhkan, mempunyai keputusan dan proses tersendiri sebelum pergantian layanan.
@@ -43,7 +43,7 @@ Tampilkan jabatan tersebut di direktori tim dan pemilih pelaksana agar Widi dapa
 | **Jurnalis multiplatform / reporter lapangan** | Ajukan liputan. Pada tugas miliknya, perbarui progres, laporkan hambatan, kirim bukti, tulis versi naskah, bagikan tugas dan kelola catatan narasumber. | Lihat tugas yang ditugaskan atau dibagikan kepadanya. Hak pelaksana berlaku untuk anggota yang ditunjuk pada tugas tersebut. |
 | **Rekan penerima akses** | Baca tugas yang dibagikan, komentari tugas atau versi naskah, tandai selesai, atau buka kembali dengan alasan. | Hak ini berlaku per tugas. Progres, bukti, naskah, daftar penerima dan catatan narasumber dikelola oleh pelaksana atau Kepala divisi tugas. |
 | **Penanggung jawab divisi / Kepala Divisi (Widi)** | Putuskan usulan, bagi pekerjaan, atur pelaksana dan jadwal, periksa bukti/naskah, catat publikasi, kelola target dan staf di divisinya. | Dapat membaca tugas serta rekap divisi lain dalam organisasi. Hak mengubah data dan membaca catatan narasumber terbatas pada divisinya. ACC naskah mensyaratkan pemeriksa berbeda dari pelaksana tugas dan penulis versi. |
-| **Admin kantor** (pengelola teknis, penunjukan terpisah) | Buat atau ubah nama divisi, tunjuk Kepala, daftarkan akun dan kelola status keanggotaan. | Peran administratif tidak memberikan hak ACC editorial atau akses ke catatan narasumber. |
+| **Admin · Pengelola dashboard** (akun Google baku `timitpandanganjogja@gmail.com`) | Lihat ringkasan kerja dan aktivitas Widi serta anggota menurut pelaku di Beranda Admin. Kelola akses tim pada halaman yang sama. Buat atau ubah nama divisi, tunjuk Kepala, setujui profil editorial sesudah pemilik akun masuk dengan Google dan kelola status keanggotaan. | Peran administratif tidak memberikan hak ACC editorial atau akses ke catatan narasumber. |
 
 Izin diperiksa oleh layanan pada setiap pembacaan dan perubahan. Beranda, pencarian, foto sumber, kalender, notifikasi, tautan langsung dan ekspor mengikuti izin yang sama. Hanya pelaksana tugas dan Kepala divisinya yang dapat membaca atau menyunting catatan narasumber terbatas.
 
@@ -92,7 +92,7 @@ Dari header, pengguna dapat membuka notifikasi penugasan, berbagi, komentar, ham
 | Uji | Kondisi dan hasil yang diharapkan |
 | --- | --- |
 | **1 · Kemandirian** | Dari checkout bersih branch baru, siapkan lingkungan uji dengan sumber aplikasi baru, konfigurasi sendiri dan penyimpanan kosong. Direktori aplikasi Redaksi lama serta layanan Redaksi lama dan Studio tidak tersedia di lingkungan itu. Instalasi, build dan pengujian melalui Bun berhasil. Buka alamat Redaksi langsung. Reporter dan Kepala memakai akun uji baru dalam dua sesi untuk menyelesaikan alur usulan sampai publikasi dan laporan. Setelah muat ulang, hasil keduanya tetap tersedia. |
-| **2 · Akses dan pembagian tugas** | Email yang belum didaftarkan ditolak saat masuk. Admin mendaftarkan anggota. Kepala membuat liputan langsung dari rapat dan menugaskan reporter. Tugas muncul di beranda reporter. Saat keanggotaan reporter dinonaktifkan, akses berhenti dan tugas aktif muncul untuk dialihkan. |
+| **2 · Akses dan pembagian tugas** | Pengguna baru berhasil masuk melalui Google dan melihat status menunggu. Permintaan data kerja dari akun itu ditolak. Sesudah pengelola menetapkan profilnya, anggota dapat membuka ruang kerja sesuai peran. Kepala membuat liputan langsung dari rapat dan menugaskan reporter. Tugas muncul di beranda reporter. Saat keanggotaan reporter dinonaktifkan, akses berhenti dan tugas aktif muncul untuk dialihkan. |
 | **3 · Usulan dan hambatan** | Persetujuan yang terkirim dua kali menghasilkan satu proyek. Usulan yang ditolak menyimpan catatan Kepala. Dari ponsel reporter menandai hambatan pada tugas liputan. Kepala dapat membuka tugas yang sama dari beranda dan melihat penjelasannya. |
 | **4 · Akses rekan** | Rekan yang diberi akses dapat berkomentar dan membuka kembali tugas selesai dengan alasan. Ia tidak dapat membaca catatan narasumber atau mengubah naskah. Setelah akses dicabut, tautan langsung dan notifikasi lama tidak lagi membuka isi tugas. |
 | **5 · Pemeriksaan** | Reporter mengirim bukti dan versi pertama naskah. Kepala menerima bukti, tetapi meminta revisi naskah. Keduanya terlihat sebagai keputusan tersendiri. Kepala yang menjadi pelaksana atau penulis versi tidak dapat memberi ACC atas versi tersebut. Kepala yang memenuhi syarat dapat menyetujui versi kedua. |

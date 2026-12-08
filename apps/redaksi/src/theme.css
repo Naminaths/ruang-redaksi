@@ -1,0 +1,187 @@
+:root[data-theme="segar"] {
+  --ink: #15313a;
+  --muted: #4c636d;
+  --accent: #0b615c;
+  --line: #d6e4e4;
+  --canvas: #f1f7f7;
+  --sidebar-size: 226px;
+  --surface: #fff;
+  --lime-wash: #e0f5e9;
+  --sky-wash: #e5f3fc;
+  --lavender-wash: #efedf9;
+  --active-wash: #e5f4ee;
+  --focus-ring: #246c8a;
+  --control-border: #768e94;
+  --accent-gradient: linear-gradient(115deg, #075752, #254f78);
+  --lead-gradient: linear-gradient(116deg, var(--lime-wash), var(--sky-wash) 56%, var(--lavender-wash));
+  --panel-shadow: 0 2px 3px rgb(21 49 58 / 3%), 0 14px 28px rgb(21 49 58 / 4%);
+  --panel-radius: 16px;
+}
+
+:root[data-theme="segar"] body {
+  line-height: 1.56;
+}
+
+[data-theme="segar"] .workspace {
+  background:
+    radial-gradient(ellipse at 10% 0, #dff3eb 0, transparent 44%),
+    radial-gradient(ellipse at 98% 12%, #e4edfc 0, transparent 42%),
+    var(--canvas);
+}
+
+[data-theme="segar"] :is(.sidebar, .toolbar) {
+  background: #fcfefe;
+}
+
+[data-theme="segar"] .rh-home .rh-lead-button {
+  background: var(--accent-gradient);
+  color: white;
+}
+
+[data-theme="segar"] .side-links a {
+  color: var(--muted);
+  min-height: 44px;
+  border-radius: 9px;
+}
+
+[data-theme="segar"] :is(.switch-member, .rr-bell):hover {
+  background: var(--active-wash);
+  color: var(--accent);
+}
+
+[data-theme="segar"] .side-links a[aria-current] {
+  background: var(--active-wash);
+  color: var(--accent);
+}
+
+[data-theme="segar"] .page-heading h1 {
+  font-size: clamp(1.875rem, 4vw, 3.125rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+[data-theme="segar"] :is(h2, h3) {
+  text-wrap: pretty;
+}
+
+[data-theme="segar"] :is(time, .cal-day, .report-table) { font-variant-numeric: tabular-nums; }
+[data-theme="segar"] :is(.page-content, .rh-panel, .report-products, .report-targets)[id] { scroll-margin-top: 18px; }
+
+[data-theme="segar"] .period-picker {
+  background: #e7f1ef;
+  border-color: var(--line);
+  border-radius: 11px;
+}
+
+[data-theme="segar"] .period-picker button { color: var(--muted); }
+[data-theme="segar"] .period-picker button[aria-selected="true"] { color: var(--accent); }
+[data-theme="segar"] .period-picker button:hover { color: var(--accent); }
+
+[data-theme="segar"] .rh-home {
+  --rh-violet: var(--accent);
+  --rh-light: var(--active-wash);
+  --rh-radius: var(--panel-radius);
+}
+
+[data-theme="segar"] .rh-spot {
+  background: var(--lead-gradient);
+  border: 1px solid #c9e2e0;
+  border-radius: 22px;
+  box-shadow: var(--panel-shadow);
+}
+
+[data-theme="segar"] .rh-spot h2 {
+  color: var(--ink);
+  line-height: 1.14;
+  letter-spacing: -.034em;
+}
+
+[data-theme="segar"] .rh-spot-label {
+  color: var(--accent);
+  font-size: .92rem;
+}
+
+[data-theme="segar"] :is(.rh-spot-context, .rh-lead-meta, .rh-due-card) {
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+[data-theme="segar"] .rh-due-card { border-color: #b5d7d5; }
+[data-theme="segar"] .rh-due-card > strong { color: var(--ink); }
+
+[data-theme="segar"] .rh-home .rh-lead-button {
+  min-height: 44px;
+  padding-inline: 17px;
+  font-size: .94rem;
+}
+
+[data-theme="segar"] .rh-home .rh-lead-button:hover { background: #064742; }
+
+[data-theme="segar"] .rh-spot .rh-photo {
+  margin: 10px 10px 10px 0;
+  border-radius: 13px;
+}
+
+[data-theme="segar"] :is(.rh-panel, .rh-spot-empty, .lp-panel, .shell-dialog) {
+  box-shadow: var(--panel-shadow);
+}
+
+[data-theme="segar"] :is(.rh-row-copy > strong, .rh-related-list strong, .rh-timeline strong) {
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+[data-theme="segar"] :is(.rh-row-meta, .rh-blocked-note, .rh-related-owner, .rh-timeline-time small) {
+  font-size: .875rem;
+}
+
+[data-theme="segar"] :is(.rh-task-row, .rh-timeline button, .rh-related-list button):hover {
+  background: #f1f8f5;
+}
+
+[data-theme="segar"] .rh-filter button { min-height: 44px; }
+[data-theme="segar"] .rh-filter button[aria-selected="true"] .rh-filter-count { background: var(--active-wash); color: var(--accent); }
+[data-theme="segar"] .rh-timeline strong::before { background: #58928d; }
+[data-theme="segar"] .rh-timeline li:not(:last-child)::after { border-color: #cbdedb; }
+
+[data-theme="segar"] .cal-day[aria-pressed="true"],
+[data-theme="segar"] .cal-count {
+  background: var(--active-wash);
+}
+
+[data-theme="segar"] :is(.lp-form, .report-tools, .cal-channel) :is(input, textarea, select) {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--control-border);
+}
+
+[data-theme="segar"] button:not(:disabled),
+[data-theme="segar"] a { touch-action: manipulation; }
+
+[data-theme="segar"] :is(.shell-dialog, .rd-detail) { overscroll-behavior: contain; }
+
+[data-theme="segar"] :is(button, a, input, textarea, select, summary):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+[data-theme="segar"] .cal-day:focus-visible { outline-offset: -4px; }
+[data-theme="segar"] .rh-lead-button:focus-visible { outline-color: white; outline-offset: -4px; }
+[data-theme="segar"] [data-slot="button"] { transition: none; }
+
+@media (max-width: 600px) {
+  [data-theme="segar"] .period-picker button { min-height: 44px; }
+}
+
+@media (max-width: 565px) {
+  [data-theme="segar"] .rh-spot .rh-photo { margin: 0 8px 8px; }
+  [data-theme="segar"] .rh-spot-copy { padding: 18px 16px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-theme="segar"] .rh-home .rh-lead-button { transition: transform 140ms ease-out; }
+  [data-theme="segar"] .rh-home .rh-lead-button:hover { transform: translateY(-1px); }
+  [data-theme="segar"] .rh-home .rh-lead-button:active { transform: translateY(1px); }
+}

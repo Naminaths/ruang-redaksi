@@ -1,0 +1,17 @@
+.rr-notice-position {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  padding: 1rem;
+  pointer-events: none;
+}
+.rr-notice {
+  pointer-events: auto;
+  text-align: center;
+  padding: 1.75rem clamp(1.25rem, 5vw, 2rem) 1.65rem;
+  max-height: 100%;
+  overflow: auto;
+}

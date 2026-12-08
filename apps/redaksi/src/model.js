@@ -1,3 +1,6 @@
+import {checkedManuscript} from './manuscript.js';
+import {changePublication} from './publication.js';
+
 export const members = [
   { id: 'widi', name: 'Widi', role: 'Kepala Divisi' },
   { id: 'nayu', name: 'Nayu', role: 'Jurnalis multiplatform' },
@@ -92,6 +95,7 @@ export function createTasks(baseDate = todayWib()) {
     },
   ];
   return work.map(({ offset = 0, ...task }) => ({
+    initialReview: ['review','revision'].includes(task.status) ? {status:task.status, version:task.version ?? 1, note:task.notes?.at(-1)?.text} : null,
     due: shiftDay(baseDate, offset), status: 'active', blocked: '', sharedWith: [],
     version: 1, approvedVersion: null, acceptedVersion: null, notes: [], ...task,
   }));
@@ -123,23 +127,47 @@ export function priorityTask(tasks, memberId, day = todayWib()) {
   return eligible.sort((a, b) => rank(a) - rank(b) || dueOrder(a, b))[0] ?? null;
 }
 
-export function periodTasks(tasks, day, period) {
-  if (period === 'day') {
-    return tasks.filter(task => task.due === day || (task.due < day && task.status !== 'done'));
-  }
+export function shiftAgendaDate(selectedDate, period, direction, preferredDay) {
+  if (period === 'day') return shiftDay(selectedDate, direction);
+  if (period === 'week') return shiftDay(selectedDate, direction * 7);
+  if (period !== 'month') throw new RangeError('Periode agenda tidak dikenal.');
+
+  const date = new Date(selectedDate + 'T12:00:00Z');
+  const desiredDay = preferredDay ?? date.getUTCDate();
+  // Day zero of the following month gives the last day of the target month.
+  date.setUTCMonth(date.getUTCMonth() + direction + 1, 0);
+  date.setUTCDate(Math.min(desiredDay, date.getUTCDate()));
+  return date.toISOString().slice(0, 10);
+}
+
+export function agendaRange(day, period) {
+  if (period === 'day') return [day, day];
+  const date = new Date(day + 'T12:00:00Z');
   if (period === 'week') {
-    const weekday = new Date(day + 'T12:00:00Z').getUTCDay();
-    const monday = shiftDay(day, -(weekday + 6) % 7);
-    const sunday = shiftDay(monday, 6);
-    return tasks.filter(task => task.due >= monday && task.due <= sunday);
+    const monday = shiftDay(day, -((date.getUTCDay() + 6) % 7));
+    return [monday, shiftDay(monday, 6)];
   }
-  if (period === 'month') return tasks.filter(task => task.due.slice(0, 7) === day.slice(0, 7));
+  if (period === 'month') {
+    date.setUTCMonth(date.getUTCMonth() + 1, 0);
+    return [day.slice(0, 7) + '-01', date.toISOString().slice(0, 10)];
+  }
   return [];
 }
 
-export function updateTask(tasks, actorId, taskId, action, text = '', manuscript) {
+export function periodTasks(tasks, day, period) {
+  const [start, end] = agendaRange(day, period);
+  if (!start) return [];
+  const inRange = date => date >= start && date <= end;
+  return tasks.filter(task => inRange(task.due) || task.allocations?.some(inRange));
+}
+
+export function updateTask(tasks, actorId, taskId, action, text = '', manuscript, link = '', at = Date.now()) {
   const task = visibleTasks(tasks, actorId).find(item => item.id === taskId);
   if (!task) throw new Error('Tugas tidak tersedia untuk anggota ini.');
+  if (action === 'publication') {
+    const changed = changePublication(task, actorId, text, todayWib(), at);
+    return tasks.map(item => item.id === task.id ? changed : item);
+  }
   const owner = actorId === task.owner;
   const head = actorId === 'widi';
   const note = text.trim();
@@ -161,12 +189,27 @@ export function updateTask(tasks, actorId, taskId, action, text = '', manuscript
       break;
     case 'submit':
       if (owner && editable) {
+        if (!note) throw new Error('Isi ringkasan hasil sebelum mengirim.');
+        const url = link.trim();
+        if (url && (!url.toLowerCase().startsWith('https://') || !URL.canParse(url))) throw new Error('Gunakan tautan HTTPS yang lengkap.');
         const newVersion = task.status === 'revision' || task.approvedVersion === task.version || task.acceptedVersion === task.version;
         changes = { status: 'review', version: task.version + Number(newVersion), approvedVersion: null, acceptedVersion: null };
         if (task.kind === 'naskah' && manuscript !== undefined) {
-          if (typeof manuscript !== 'string' || !manuscript.trim()) throw new Error('Isi naskah sebelum mengirimnya.');
-          changes.manuscript = manuscript.trim();
+          if (typeof manuscript === 'string') {
+            if (!manuscript.trim()) throw new Error('Isi naskah sebelum mengirimnya.');
+            changes.manuscript = manuscript.trim();
+            changes.manuscriptDoc = null;
+          } else {
+            const {doc, text} = checkedManuscript(manuscript);
+            changes.manuscript = text;
+            changes.manuscriptDoc = doc;
+          }
         }
+        changes.submissions = [...(task.submissions ?? []), {
+          version: changes.version, at, author: actorId, summary: note, link: url,
+          manuscriptDoc: manuscript === undefined ? task.manuscriptDoc : changes.manuscriptDoc,
+          manuscript: changes.manuscript ?? (task.kind === 'naskah' ? task.manuscript : undefined),
+        }];
         event = 'Hasil dikirim untuk diperiksa.';
       }
       break;
@@ -192,6 +235,13 @@ export function updateTask(tasks, actorId, taskId, action, text = '', manuscript
       break;
   }
   if (!event) throw new Error('Tindakan ini tidak tersedia untuk tugas tersebut.');
+  if (action === 'approve' || action === 'revise') {
+    const history = task.submissions?.length ? task.submissions : [{
+      version: task.version, author: task.owner, manuscript: task.manuscript, manuscriptDoc: task.manuscriptDoc,
+    }];
+    changes.submissions = history.map(entry => entry.version === task.version
+      ? { ...entry, review: { decision: action, author: actorId, note, at } } : entry);
+  }
   const message = note ? event + ' ' + note : event;
   return tasks.map(item => item.id === task.id
     ? { ...item, ...changes, notes: [...item.notes, { author: actorId, text: message }] }

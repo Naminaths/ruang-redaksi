@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { createTasks, members, periodTasks, priorityTask, todayWib, updateTask, visibleTasks } from '../src/model.js';
+import { agendaRange, createTasks, members, periodTasks, priorityTask, shiftAgendaDate, todayWib, updateTask, visibleTasks } from '../src/model.js';
 
 const day = '2026-11-30';
 
@@ -34,13 +34,51 @@ test('batas hari WIB serta pekan Senin–Minggu tidak berubah pada pergantian bu
   expect(todayWib(new Date('2026-11-30T17:05:00Z'))).toBe('2026-12-01');
   const tasks = createTasks(day);
   const daily = periodTasks(tasks, day, 'day');
-  expect(daily.some(task => task.id === 'foto-sungai')).toBe(true);
+  expect(daily.some(task => task.id === 'foto-sungai')).toBe(false);
   expect(daily.some(task => task.id === 'halte-akses')).toBe(false);
   const weekly = periodTasks(tasks, day, 'week');
   expect(weekly.some(task => task.id === 'halte-akses')).toBe(true);
   expect(weekly.some(task => task.id === 'foto-sungai')).toBe(false);
   expect(periodTasks(tasks, '2026-12-06', 'week')).toEqual(weekly);
   expect(periodTasks(tasks, day, 'month').every(task => task.due.startsWith('2026-11'))).toBe(true);
+});
+
+test('navigasi hari dan pekan mempertahankan urutan kalender melintasi tahun', () => {
+  expect(shiftAgendaDate('2026-12-31', 'day', 1)).toBe('2027-01-01');
+  expect(shiftAgendaDate('2027-01-01', 'day', -1)).toBe('2026-12-31');
+  const nextTuesday = shiftAgendaDate('2026-12-29', 'week', 1);
+  expect(nextTuesday).toBe('2027-01-05');
+  expect(shiftAgendaDate(nextTuesday, 'week', -1)).toBe('2026-12-29');
+  expect(agendaRange(nextTuesday, 'week')).toEqual(['2027-01-04', '2027-01-10']);
+});
+
+test('bulan yang lebih pendek memakai hari terakhir lalu mengembalikan tanggal pilihan', () => {
+  const february = shiftAgendaDate('2027-01-31', 'month', 1);
+  expect(february).toBe('2027-02-28');
+  expect(shiftAgendaDate(february, 'month', 1, 31)).toBe('2027-03-31');
+  expect(shiftAgendaDate(february, 'month', -1, 31)).toBe('2027-01-31');
+  expect(shiftAgendaDate('2028-03-30', 'month', -1)).toBe('2028-02-29');
+  expect(shiftAgendaDate('2028-02-29', 'month', 1, 30)).toBe('2028-03-30');
+  expect(shiftAgendaDate('2026-12-31', 'month', 1)).toBe('2027-01-31');
+});
+
+test('agenda memakai batas kalender WIB dan mencakup setiap tugas sekali saat alokasi atau tenggat cocok', () => {
+  const jan = '2027-01-01';
+  expect(agendaRange(jan, 'day')).toEqual([jan, jan]);
+  expect(agendaRange(jan, 'week')).toEqual(['2026-12-28', '2027-01-03']);
+  expect(agendaRange(jan, 'month')).toEqual([jan, '2027-01-31']);
+  expect(agendaRange('2028-02-19', 'month')).toEqual(['2028-02-01', '2028-02-29']);
+  const tasks = [
+    { id: 'terlewat', due: '2026-12-27' },
+    { id: 'selesai-tahun-lalu', due: '2026-12-28' },
+    { id: 'kerja-hari-ini', due: '2027-02-02', allocations: [jan, '2027-01-03'] },
+    { id: 'tenggat-hari-ini', due: jan, allocations: [jan] },
+    { id: 'akhir-bulan', due: '2027-01-31' },
+  ];
+  const ids = period => periodTasks(tasks, jan, period).map(task => task.id);
+  expect(ids('day')).toEqual(['kerja-hari-ini', 'tenggat-hari-ini']);
+  expect(ids('week')).toEqual(['selesai-tahun-lalu', 'kerja-hari-ini', 'tenggat-hari-ini']);
+  expect(ids('month')).toEqual(['kerja-hari-ini', 'tenggat-hari-ini', 'akhir-bulan']);
 });
 
 test('permintaan revisi dan ACC memeriksa pelaku dan versi tanpa menyelesaikan tugas', () => {
@@ -82,7 +120,25 @@ test('penerimaan bukti memiliki nomor kiriman sendiri dan tidak memberi ACC nask
   expect(accepted.status).toBe('active');
   expect(accepted.acceptedVersion).toBe(1);
   expect(accepted.approvedVersion).toBeNull();
-  const updated = updateTask([accepted], 'resti', id, 'submit').at(0);
+  const updated = updateTask([accepted], 'resti', id, 'submit', 'Foto tambahan.').at(0);
   expect(updated.version).toBe(2);
   expect(updated.acceptedVersion).toBeNull();
+});
+
+test('ringkasan, bukti dan keputusan tersimpan pada versi yang diperiksa', () => {
+  const id = 'wawancara-pasar';
+  let tasks = createTasks(day);
+  const submit = (summary, url) => updateTask(tasks, 'resti', id, 'submit', summary, undefined, url);
+  expect(() => submit(' ', '')).toThrow();
+  expect(() => submit('Foto pasar', 'http://contoh.id/foto')).toThrow();
+  tasks = submit('Foto pasar', 'https://contoh.id/foto');
+  expect(() => submit('Ganda', '')).toThrow();
+  tasks = updateTask(tasks, 'widi', id, 'revise', 'Lengkapi keterangan foto.');
+  tasks = submit('Keterangan dilengkapi.', '');
+  tasks = updateTask(tasks, 'widi', id, 'approve');
+  const { submissions } = tasks.find(task => task.id === id);
+  expect(submissions.map(entry => entry.review.decision)).toEqual(['revise', 'approve']);
+  expect(submissions[0].review.note).toBe('Lengkapi keterangan foto.');
+  expect(submissions[0].link).toBe('https://contoh.id/foto');
+  expect(submissions[1].version).toBe(2);
 });

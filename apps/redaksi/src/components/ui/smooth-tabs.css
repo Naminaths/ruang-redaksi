@@ -1,0 +1,15 @@
+.period-picker .rr-tab { position: relative; isolation: isolate; }
+.period-picker .rr-tab[aria-selected="true"] { color: var(--accent); }
+.rr-tab-indicator {
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  pointer-events: none;
+  border: 1px solid var(--line);
+  border-radius: inherit;
+  background: var(--surface, white);
+  box-shadow: 0 1px 2px rgb(21 49 58 / 9%);
+}
+.rr-tab-panel { min-width: 0; }
+.rr-tab-viewport { position: relative; overflow: clip; }
+.rr-tab-layer[data-exiting] { position: absolute; inset: 0 0 auto; pointer-events: none; }
