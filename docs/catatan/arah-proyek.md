@@ -71,3 +71,5 @@ Domain produksi kini dikhususkan untuk ruang kerja tim. Uji alur memakai demo lo
 Pada kartu masuk, keputusan 9 Desember menggantikan posisi logo di footer tanggal 8 Desember. Logo Pandangan Jogja berada di tengah, tepat di atas judul masuk. [Posisi logo pada kartu masuk](2026-12-09-logo-login.md)
 
 Halaman masuk kini diawali pilihan Dashboard Redaksi atau Dashboard Studio sebelum login Google masing-masing. [Pilihan dashboard](2026-12-09-logo-login.md#pilih-dashboard)
+
+Dashboard Studio menggunakan jalur /studio/ di domain bersama. Uji penerapan dilakukan di staging. [Keputusan alamat Studio](2026-12-09-logo-login.md)

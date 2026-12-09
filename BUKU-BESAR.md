@@ -88,6 +88,8 @@ Pada kartu masuk, keputusan 9 Desember menggantikan posisi logo di footer tangga
 
 Halaman masuk kini diawali pilihan Dashboard Redaksi atau Dashboard Studio sebelum login Google masing-masing. [Pilihan dashboard](docs/catatan/2026-12-09-logo-login.md#pilih-dashboard)
 
+Dashboard Studio menggunakan jalur /studio/ di domain bersama. Uji penerapan dilakukan di staging. [Keputusan alamat Studio](docs/catatan/2026-12-09-logo-login.md)
+
 ## Daftar sumber
 
 Sidik isi berubah ketika isi sumber berubah. Daftar dan salinan di bawah dibuat ulang dari berkas yang tersedia; tanggal berkas bukan bukti persetujuan atau verifikasi.
@@ -131,10 +133,10 @@ Sidik isi berubah ketika isi sumber berubah. Daftar dan salinan di bawah dibuat 
 | 35 | [docs/catatan/2026-12-08-smooth-tabs.md](docs/catatan/2026-12-08-smooth-tabs.md) | c2128facc538 |
 | 36 | [docs/catatan/2026-12-09-ci-staging.md](docs/catatan/2026-12-09-ci-staging.md) | a9f846a74fbf |
 | 37 | [docs/catatan/2026-12-09-kesiapan-produksi.md](docs/catatan/2026-12-09-kesiapan-produksi.md) | 1ca83f10974c |
-| 38 | [docs/catatan/2026-12-09-logo-login.md](docs/catatan/2026-12-09-logo-login.md) | 5cbd0e86f150 |
+| 38 | [docs/catatan/2026-12-09-logo-login.md](docs/catatan/2026-12-09-logo-login.md) | 4df0e8bfdf4c |
 | 39 | [docs/catatan/2026-12-09-produksi-tanpa-demo.md](docs/catatan/2026-12-09-produksi-tanpa-demo.md) | 82c53f6f6c0a |
 | 40 | [docs/catatan/2026-12-09-status-tugas-terbit.md](docs/catatan/2026-12-09-status-tugas-terbit.md) | fce102443742 |
-| 41 | [docs/catatan/arah-proyek.md](docs/catatan/arah-proyek.md) | 5e9a97b1a9f3 |
+| 41 | [docs/catatan/arah-proyek.md](docs/catatan/arah-proyek.md) | ad419c75eacf |
 | 42 | [docs/concepts_brief.md](docs/concepts_brief.md) | b2da72becb3e |
 | 43 | [docs/google-kalender-reporter.md](docs/google-kalender-reporter.md) | 71b5a7b90251 |
 | 44 | [docs/produksi.md](docs/produksi.md) | b965bea763ef |
@@ -2328,7 +2330,7 @@ Pengguna meminta peninjauan perubahan lokal serta commit dan push kode dan skrip
 
 ### 38. docs/catatan/2026-12-09-logo-login.md
 
-Sumber: [buka dokumen asli](docs/catatan/2026-12-09-logo-login.md). Sidik isi: 5cbd0e86f150.
+Sumber: [buka dokumen asli](docs/catatan/2026-12-09-logo-login.md). Sidik isi: 4df0e8bfdf4c.
 
 <details>
 <summary>Posisi logo pada kartu masuk</summary>
@@ -2343,6 +2345,8 @@ Verifikasi lokal pada lebar 320, 669, dan 1440 piksel menunjukkan logo tepat di 
 ## Pilih dashboard
 
 Pengguna meminta dua pilihan sebelum login Google. Kartu membuka login Redaksi atau mengarahkan pengguna ke halaman masuk Studio. Alamat Studio disetel saat build dengan VITE_STUDIO_LOGIN_URL. Pada localhost, tujuan bawaan ialah halaman Studio lokal port 4427.
+
+Pengguna menetapkan /studio/ pada domain dashboard yang sama dan meminta verifikasi kedua login di staging sebelum produksi. Callback Google Studio disetujui khusus staging.
 ```
 
 </details>
@@ -2385,7 +2389,7 @@ Verifikasi lokal memakai database uji sementara. Seluruh 41 tes lulus, termasuk 
 
 ### 41. docs/catatan/arah-proyek.md
 
-Sumber: [buka dokumen asli](docs/catatan/arah-proyek.md). Sidik isi: 5e9a97b1a9f3.
+Sumber: [buka dokumen asli](docs/catatan/arah-proyek.md). Sidik isi: ad419c75eacf.
 
 <details>
 <summary>Arah Ruang Redaksi</summary>
@@ -2464,6 +2468,8 @@ Domain produksi kini dikhususkan untuk ruang kerja tim. Uji alur memakai demo lo
 Pada kartu masuk, keputusan 9 Desember menggantikan posisi logo di footer tanggal 8 Desember. Logo Pandangan Jogja berada di tengah, tepat di atas judul masuk. [Posisi logo pada kartu masuk](2026-12-09-logo-login.md)
 
 Halaman masuk kini diawali pilihan Dashboard Redaksi atau Dashboard Studio sebelum login Google masing-masing. [Pilihan dashboard](2026-12-09-logo-login.md#pilih-dashboard)
+
+Dashboard Studio menggunakan jalur /studio/ di domain bersama. Uji penerapan dilakukan di staging. [Keputusan alamat Studio](2026-12-09-logo-login.md)
 ```
 
 </details>

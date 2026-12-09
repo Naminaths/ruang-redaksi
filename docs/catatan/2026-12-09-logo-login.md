@@ -7,3 +7,5 @@ Verifikasi lokal pada lebar 320, 669, dan 1440 piksel menunjukkan logo tepat di 
 ## Pilih dashboard
 
 Pengguna meminta dua pilihan sebelum login Google. Kartu membuka login Redaksi atau mengarahkan pengguna ke halaman masuk Studio. Alamat Studio disetel saat build dengan VITE_STUDIO_LOGIN_URL. Pada localhost, tujuan bawaan ialah halaman Studio lokal port 4427.
+
+Pengguna menetapkan /studio/ pada domain dashboard yang sama dan meminta verifikasi kedua login di staging sebelum produksi. Callback Google Studio disetujui khusus staging.

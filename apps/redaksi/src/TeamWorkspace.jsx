@@ -126,7 +126,7 @@ export default function TeamWorkspace({previewAllowed = false}) {
   const [signingIn, setSigningIn] = useState(false);
   const [destination, setDestination] = useState('');
   const localPreview = ['127.0.0.1', 'localhost', '[::1]'].includes(window.location.hostname);
-  const studioUrl = import.meta.env.VITE_STUDIO_LOGIN_URL || (localPreview ? 'http://127.0.0.1:4427/studio/' : '');
+  const studioUrl = localPreview ? 'http://127.0.0.1:4427/studio/' : '/studio/';
   const [route, setRoute] = useState(() => window.location.hash);
   const pending = useRef(false);
   const revision = useRef(0);
