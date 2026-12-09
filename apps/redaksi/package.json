@@ -7,6 +7,7 @@
   "scripts": {
     "dev": "bun server/dev.js",
     "build": "vite build",
+    "release": "bun ../../scripts/release.mjs",
     "preview": "bun server/start.js",
     "start": "bun server/start.js",
     "members": "bun server/members-cli.js",

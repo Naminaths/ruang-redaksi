@@ -4,6 +4,7 @@
     "test": "bun run --cwd apps/redaksi test",
     "notes:check": "bun scripts/buku-besar.mjs --check",
     "dev": "bun run --cwd apps/redaksi dev",
+    "release": "bun run --cwd apps/redaksi release",
     "start": "bun run --cwd apps/redaksi start",
     "members": "bun run --cwd apps/redaksi members",
     "build": "bun run --cwd apps/redaksi build"

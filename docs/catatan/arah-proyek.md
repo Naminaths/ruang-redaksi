@@ -59,3 +59,5 @@ Tanda “pj.” diganti dengan [logo Pandangan Jogja dari lampiran pengguna](202
 Tab browser Ruang Redaksi memakai [huruf P dari logo resmi Pandangan Jogja](2026-12-08-logo-pandangan-jogja.md#favicon-ruang-redaksi) agar mudah dikenali pada ukuran kecil.
 
 Logo resmi berpindah dari atas judul ke [bagian bawah navigasi desktop dan HP](2026-12-08-logo-pandangan-jogja.md#posisi-logo-dalam-navigasi). Pada [halaman login dan Beranda Admin](2026-12-08-logo-pandangan-jogja.md#posisi-logo-pada-login-dan-beranda-admin), logo diletakkan di bawah konten dengan perataan dan ukuran yang sama.
+
+Pengguna menetapkan dashboard-tim.pandanganjogja.com di AWS EC2 dengan CloudPanel sebagai tujuan produksi Ruang Redaksi. Paket rilis memisahkan kode aplikasi dari data tim yang disimpan pada disk persisten. [Persiapan dan verifikasi produksi](2026-12-09-kesiapan-produksi.md)

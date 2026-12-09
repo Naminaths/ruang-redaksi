@@ -1,0 +1,24 @@
+[Unit]
+Description=Ruang Redaksi
+After=network.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=ruang-redaksi
+StateDirectoryMode=0700
+WorkingDirectory=/opt/ruang-redaksi/current
+EnvironmentFile=/etc/ruang-redaksi.env
+Environment=NODE_ENV=production HOST=127.0.0.1 PORT=4438
+Environment=RUANG_REDAKSI_DB=/var/lib/ruang-redaksi/team.sqlite
+ExecStart=/usr/local/bin/bun server/start.js
+Restart=on-failure
+RestartSec=3
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

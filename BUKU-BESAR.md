@@ -2,7 +2,7 @@
 
 Dokumen gabungan otomatis. Ringkasan arah disusun pada 16 November 2026 (Asia/Jakarta).
 
-Buku ini menyatukan **38 dokumen sumber**. Bagian awal berisi arah dan keputusan; bagian akhir menyimpan isi lengkap seluruh sumber, termasuk riwayat yang sudah diganti.
+Buku ini menyatukan **40 dokumen sumber**. Bagian awal berisi arah dan keputusan; bagian akhir menyimpan isi lengkap seluruh sumber, termasuk riwayat yang sudah diganti.
 
 Jangan mengedit hasil gabungan ini langsung. Ubah [arah proyek](docs/catatan/arah-proyek.md), tambahkan catatan di docs/catatan/, atau perbarui dokumen sumber, lalu jalankan bun run notes:sync. Saat bun run dev aktif, perubahan catatan digabung otomatis; bun run build juga melakukan sinkronisasi.
 
@@ -76,6 +76,8 @@ Tab browser Ruang Redaksi memakai [huruf P dari logo resmi Pandangan Jogja](docs
 
 Logo resmi berpindah dari atas judul ke [bagian bawah navigasi desktop dan HP](docs/catatan/2026-12-08-logo-pandangan-jogja.md#posisi-logo-dalam-navigasi). Pada [halaman login dan Beranda Admin](docs/catatan/2026-12-08-logo-pandangan-jogja.md#posisi-logo-pada-login-dan-beranda-admin), logo diletakkan di bawah konten dengan perataan dan ukuran yang sama.
 
+Pengguna menetapkan dashboard-tim.pandanganjogja.com di AWS EC2 dengan CloudPanel sebagai tujuan produksi Ruang Redaksi. Paket rilis memisahkan kode aplikasi dari data tim yang disimpan pada disk persisten. [Persiapan dan verifikasi produksi](docs/catatan/2026-12-09-kesiapan-produksi.md)
+
 ## Daftar sumber
 
 Sidik isi berubah ketika isi sumber berubah. Daftar dan salinan di bawah dibuat ulang dari berkas yang tersedia; tanggal berkas bukan bukti persetujuan atau verifikasi.
@@ -83,7 +85,7 @@ Sidik isi berubah ketika isi sumber berubah. Daftar dan salinan di bawah dibuat 
 | No. | Dokumen | SHA-256 (12 karakter) |
 | --- | --- | --- |
 | 1 | [AGENTS.md](AGENTS.md) | 885a5256d435 |
-| 2 | [README.md](README.md) | 86c098feaa0d |
+| 2 | [README.md](README.md) | 28095a3f6bbc |
 | 3 | [docs/BUKU-BESAR.md](docs/BUKU-BESAR.md) | c6686808f9c6 |
 | 4 | [docs/PRD-dashboard-tim-redaksi.md](docs/PRD-dashboard-tim-redaksi.md) | de834c8f4af1 |
 | 5 | [docs/catatan/2026-11-30-halaman-liputan.md](docs/catatan/2026-11-30-halaman-liputan.md) | 333a2b08e98e |
@@ -117,9 +119,11 @@ Sidik isi berubah ketika isi sumber berubah. Daftar dan salinan di bawah dibuat 
 | 33 | [docs/catatan/2026-12-08-rancangan-editor-tiptap.md](docs/catatan/2026-12-08-rancangan-editor-tiptap.md) | 3c3341003f55 |
 | 34 | [docs/catatan/2026-12-08-ruang-kerja-tim.md](docs/catatan/2026-12-08-ruang-kerja-tim.md) | 267608a3542f |
 | 35 | [docs/catatan/2026-12-08-smooth-tabs.md](docs/catatan/2026-12-08-smooth-tabs.md) | c2128facc538 |
-| 36 | [docs/catatan/arah-proyek.md](docs/catatan/arah-proyek.md) | e5eb21911903 |
-| 37 | [docs/concepts_brief.md](docs/concepts_brief.md) | b2da72becb3e |
-| 38 | [docs/google-kalender-reporter.md](docs/google-kalender-reporter.md) | 71b5a7b90251 |
+| 36 | [docs/catatan/2026-12-09-kesiapan-produksi.md](docs/catatan/2026-12-09-kesiapan-produksi.md) | 1ca83f10974c |
+| 37 | [docs/catatan/arah-proyek.md](docs/catatan/arah-proyek.md) | feef22d688d7 |
+| 38 | [docs/concepts_brief.md](docs/concepts_brief.md) | b2da72becb3e |
+| 39 | [docs/google-kalender-reporter.md](docs/google-kalender-reporter.md) | 71b5a7b90251 |
+| 40 | [docs/produksi.md](docs/produksi.md) | 84514567adab |
 
 ## Arsip lengkap catatan
 
@@ -159,7 +163,7 @@ For structural codebase exploration, use the installed `codebase-memory` skill.
 
 ### 2. README.md
 
-Sumber: [buka dokumen asli](README.md). Sidik isi: 86c098feaa0d.
+Sumber: [buka dokumen asli](README.md). Sidik isi: 28095a3f6bbc.
 
 <details>
 <summary>Ruang Redaksi</summary>
@@ -170,6 +174,8 @@ Sumber: [buka dokumen asli](README.md). Sidik isi: 86c098feaa0d.
 Dashboard kerja Tim Redaksi Pandangan Jogja. Ruang kerja bersama memakai login Google, persetujuan profil oleh pengelola, dan basis data di server. Demo dapat dibuka melalui `?mode=demo`. Jalankan `bun install --cwd apps/redaksi --frozen-lockfile`, lalu `bun run dev` dari akar repository. Pengujian tersedia melalui `bun run test` dan build melalui `bun run build`.
 
 [Panduan aplikasi](apps/redaksi/README.md) · [PRD](docs/PRD-dashboard-tim-redaksi.md) · [Buku besar](BUKU-BESAR.md)
+
+Untuk menyiapkan paket yang dapat dipasang di server, jalankan `bun run release`. Langkah pemasangan, pengaturan Google, pencadangan, dan pemulihan tersedia di [panduan produksi](docs/produksi.md).
 ```
 
 </details>
@@ -2227,9 +2233,66 @@ Uji browser memakai desktop selebar 999 piksel dan emulasi HP selebar 320 serta 
 
 </details>
 
-### 36. docs/catatan/arah-proyek.md
+### 36. docs/catatan/2026-12-09-kesiapan-produksi.md
 
-Sumber: [buka dokumen asli](docs/catatan/arah-proyek.md). Sidik isi: e5eb21911903.
+Sumber: [buka dokumen asli](docs/catatan/2026-12-09-kesiapan-produksi.md). Sidik isi: 1ca83f10974c.
+
+<details>
+<summary>Persiapan produksi Ruang Redaksi</summary>
+
+```markdown
+# Persiapan produksi Ruang Redaksi
+
+Pada 9 Desember 2026 pengguna meminta dashboard disiapkan sampai dapat digunakan di produksi.
+
+## Implementasi dan pemeriksaan
+
+Agen memilih paket mandiri untuk runtime Bun dengan satu instans server dan SQLite persisten. Pengguna menentukan subdomain dashboard-tim pada pandanganjogja.com serta VPS AWS EC2 dengan CloudPanel. Paket dan panduan menggunakan origin tersebut, systemd untuk Bun, serta reverse proxy dan sertifikat di CloudPanel. Mode produksi memeriksa origin HTTPS, ID publik Google dan jalur absolut data sebelum membuka layanan. Operator dapat memeriksa kesiapan pada `/healthz` serta membuat cadangan SQLite saat aplikasi berjalan.
+
+Instalasi menggunakan lockfile Bun. Seluruh 40 pengujian lulus. Pengujian lokal mencakup alur akses tim dan produksi, build frontend dan backend, penyajian aset dari paket terpisah, pembatasan akses anonim, atribut cookie, pencadangan dan restart dari hasil pemulihan. Pengujian menggunakan data sementara. Pada ukuran 1440 px dan 390 px, Chromium membuka halaman masuk, beranda demo Widi, dan beranda demo Resti dari arsip final tanpa luapan horizontal atau galat JavaScript halaman. Isi konfigurasi rilis juga diperiksa untuk origin dashboard-tim dan format ID Google.
+
+## Status penerapan
+
+Panduan operator tersedia di [Pemasangan produksi](../produksi.md). Resolver lokal dan resolver publik Google mengembalikan NXDOMAIN untuk dashboard-tim.pandanganjogja.com pada pemeriksaan awal. Pemasangan di EC2, konfigurasi DNS, sertifikat, serta verifikasi login Google lintas perangkat menunggu akses ke target. Pemeriksaan lokal tidak mencatat deployment publik.
+
+Pengguna memberikan IP tujuan EC2 `52.65.81.160`. Pada pemeriksaan lanjutan, resolver lokal dan resolver publik Google sudah mengembalikan IP ini untuk `dashboard-tim.pandanganjogja.com`. Permintaan HTTPS ke `/healthz` berhenti saat negosiasi TLS sebelum menerima status HTTP. Konfigurasi alias OpenSSH pengguna di komputer ini kosong. Pemasangan dan pemeriksaan aplikasi di VPS masih menunggu jalur akses pengelolaan yang digunakan tim.
+
+Pengguna mengakses EC2 melalui Termius dengan kunci SSH yang telah tersimpan. Termius terpasang di komputer pengguna. Kontrol desktop menolak membuka aplikasi ini karena kebijakan produk, sehingga sesi SSH dan kondisi server belum dapat diperiksa dari chat. Langkah berikutnya adalah pemeriksaan awal oleh pengguna dari sesi Termius yang biasa digunakan.
+
+Pengguna kemudian memilih masuk SSH secara manual melalui AWS Console. Pilihan ini menggantikan Termius untuk langkah pemasangan berikutnya. Sesi dan kondisi instans belum terverifikasi.
+
+Pengguna melaporkan web sudah online pada subdomain produksi. Pemeriksaan dari luar VPS menunjukkan HTTP 301 menuju HTTPS. Server menyajikan satu sertifikat dengan subject dan issuer yang sama untuk dashboard-tim.pandanganjogja.com. Windows melaporkan UntrustedRoot dan Bun menolak rantai sertifikat. Halaman aplikasi, /healthz dan API belum dapat diverifikasi melalui HTTPS tepercaya. Langkah operasional berikutnya adalah memasang sertifikat publik untuk subdomain pada CloudPanel.
+
+Setelah pengguna memasang Let’s Encrypt, pemeriksaan publik berhasil memvalidasi TLS 1.3 dan sertifikat domain dari Let’s Encrypt yang berlaku hingga 9 Maret 2027. HTTP dialihkan dengan 301, halaman utama merespons 200. GET /healthz memberi 404 (Halaman tidak ditemukan). GET /api/session memberi 403 (Alamat ruang kerja tidak dikenali). Pada browser, halaman masuk memperlihatkan pesan yang sama dan tombol Coba lagi. Pemilihan akun Google dan login terautentikasi belum dapat diuji. Konfigurasi origin proses Bun, header Host dari NGINX, dan rilis yang dilayani masih perlu diverifikasi di EC2.
+
+Pengguna meminta panduan bertahap melalui terminal AWS Console dan CloudPanel hingga login Google dapat digunakan. Pemeriksaan ulang dari luar VPS masih menunjukkan 404 pada /healthz dan 403 pada /api/session. Langkah diagnosis pertama adalah membandingkan status layanan, proses yang mendengarkan pada port 4438, serta respons lokal untuk host publik. Hasil dari terminal pengguna masih diperlukan sebelum menentukan perubahan.
+
+Pengguna mengirim hasil pemeriksaan manual EC2. Unit ruang-redaksi.service berstatus not-found dan inactive. Bun (PID 42275 pada saat pemeriksaan) mendengarkan pada 127.0.0.1:4438. Untuk Host publik, permintaan langsung ke Bun juga mengembalikan 404 pada /healthz dan 403 pada /api/session. Langkah berikutnya adalah mengidentifikasi direktori kerja, pengelola proses, origin efektif saat peluncuran dan lokasi basis data aktif sebelum memperbarui layanan.
+
+Hasil SSH pengguna menunjukkan Bun berjalan dari apps/redaksi dalam direktori situs CloudPanel milik pandanganjogja-dashboard-tim. Proses berada pada session-120.scope dengan induk Bun. RUANG_REDAKSI_ORIGIN tidak tercantum pada environment awal proses. SQLite aktif beserta WAL dan SHM berada di .data/ruang-redaksi.sqlite di akar direktori situs. Langkah selanjutnya adalah membuat dan memverifikasi snapshot SQLite di luar htdocs serta memeriksa keberadaan /healthz pada kode di VPS. Cadangan dan pemeriksaan tersebut belum dikonfirmasi.
+
+Pengguna memverifikasi bahwa start.js pada VPS belum memiliki rute /healthz dan bahwa snapshot SQLite di direktori privat backup-redaksi-ey1hdzkx lolos pemeriksaan integritas. Agen memeriksa SHA-256 arsip lokal ruang-redaksi-cb5597950e26.tar.gz. Tahap berikutnya adalah mengunggah arsip ke direktori privat milik akun situs lalu memeriksa SHA-256 di EC2 sebelum uji rilis terpisah. Pengunggahan atau penggantian layanan belum dikonfirmasi.
+
+Pengguna melaporkan checksum arsip di VPS berstatus OK dan meminta panduan untuk menguji /healthz serta /api/session secara terpisah. Uji yang disiapkan memakai Bun pada loopback port 4439, origin dari paket, serta salinan sementara snapshot terverifikasi. Hasil pemeriksaan HTTP dari instans belum dilaporkan; login Google interaktif dan pengalihan trafik produksi belum diuji pada tahap ini.
+
+Pengguna melaporkan uji loopback di EC2 lulus pada salinan database: /healthz dan /api/session memberi 200, ID klien Google dan tantangan login tersedia. Tahap berikutnya adalah menempatkan rilis di luar htdocs serta menyiapkan unit systemd milik pengguna situs pada port 4439 yang menunjuk ke database kerja yang sudah ada. Unit belum dinyalakan dan belum ada pengalihan CloudPanel maupun verifikasi login Google interaktif.
+
+Atas permintaan pengguna, agen melanjutkan lewat komputer pada sesi AWS EC2 Instance Connect dan CloudPanel. Unit ruang-redaksi.service sudah terpasang. Agen memverifikasi pengguna layanan dan jalur SQLite kerja, menyalakan unit serta mengaktifkannya saat boot. Rilis cb5597950e26 lulus uji lokal pada data kerja. App Port situs Node.js di CloudPanel diubah dari 4438 ke 4439 setelah port sementara dikosongkan untuk validasi panel, lalu unit diaktifkan kembali. Pemeriksaan HTTPS dari luar AWS memberikan 200 pada /, /healthz dan /api/session, dengan ID Google, nonce dan cookie Secure/HttpOnly. Akses anonim ke /api/workspace dan /api/admin/accounts memperoleh 401. Browser menampilkan tombol Login dengan Google. Verifikasi sesi Google pengguna memerlukan alur interaktif.
+
+Percobaan tombol Login dengan Google di domain publik mencapai halaman Google tetapi menghasilkan 400 origin_mismatch. Pada Google Cloud milik akun tim, klien Ruang Redaksi hanya mendaftarkan dua origin lokal. Agen menyiapkan entri origin HTTPS produksi dan meminta konfirmasi penyimpanan daftar origin tepercaya.
+
+Pengguna menyetujui penambahan origin dan pengujian login. Setelah Google Cloud menampilkan OAuth client saved, pengujian baru melalui Helium mencapai pemilih akun Google. Akun Admin baku berhasil masuk dan aplikasi membuka /#admin dengan judul Beranda Admin, bagian Aktivitas tim, Kelola akses tim, serta tombol Keluar. Verifikasi login Admin pada domain produksi selesai.
+
+Pengguna menanyakan apakah perubahan GitHub otomatis diterapkan di VPS dan bagaimana praktik development, staging, serta production. HEAD main GitHub dan lokal sama pada 4643b06; commit tersebut belum memuat workflow GitHub Actions maupun skrip rilis produksi lokal. Deployment yang telah dilakukan menggunakan arsip rilis. Saran agen adalah menguji pull request, mengirim paket ke staging terisolasi, lalu mempromosikan paket yang sama ke production setelah persetujuan. Ini pembahasan alur, belum ada permintaan atau penerapan otomatisasi.
+
+Pengguna meminta peninjauan perubahan lokal serta commit dan push kode dan skrip rilis ke repositori GitHub agar versi produksi bisa dibangun ulang. Kandidat commit dibangun dari salinan bersih indeks Git dengan Bun 1.4.4, lockfile beku, dan ID klien publik untuk rilis. Setelah aturan akhir baris ditetapkan, seluruh 18 berkas di dalam paket hasil build identik byte demi byte dengan isi arsip produksi cb5597950e26. Semua 40 tes aplikasi dan uji paket HTTP, sesi anonim, pemulihan cadangan serta restart lulus. Arsip, berkas lingkungan lokal, dan basis data kerja dikecualikan dari commit.
+```
+
+</details>
+
+### 37. docs/catatan/arah-proyek.md
+
+Sumber: [buka dokumen asli](docs/catatan/arah-proyek.md). Sidik isi: feef22d688d7.
 
 <details>
 <summary>Arah Ruang Redaksi</summary>
@@ -2296,11 +2359,13 @@ Tanda “pj.” diganti dengan [logo Pandangan Jogja dari lampiran pengguna](202
 Tab browser Ruang Redaksi memakai [huruf P dari logo resmi Pandangan Jogja](2026-12-08-logo-pandangan-jogja.md#favicon-ruang-redaksi) agar mudah dikenali pada ukuran kecil.
 
 Logo resmi berpindah dari atas judul ke [bagian bawah navigasi desktop dan HP](2026-12-08-logo-pandangan-jogja.md#posisi-logo-dalam-navigasi). Pada [halaman login dan Beranda Admin](2026-12-08-logo-pandangan-jogja.md#posisi-logo-pada-login-dan-beranda-admin), logo diletakkan di bawah konten dengan perataan dan ukuran yang sama.
+
+Pengguna menetapkan dashboard-tim.pandanganjogja.com di AWS EC2 dengan CloudPanel sebagai tujuan produksi Ruang Redaksi. Paket rilis memisahkan kode aplikasi dari data tim yang disimpan pada disk persisten. [Persiapan dan verifikasi produksi](2026-12-09-kesiapan-produksi.md)
 ```
 
 </details>
 
-### 37. docs/concepts_brief.md
+### 38. docs/concepts_brief.md
 
 Sumber: [buka dokumen asli](docs/concepts_brief.md). Sidik isi: b2da72becb3e.
 
@@ -2345,7 +2410,7 @@ The user chose current status when browsing earlier dates. Reconstructing status
 
 </details>
 
-### 38. docs/google-kalender-reporter.md
+### 39. docs/google-kalender-reporter.md
 
 Sumber: [buka dokumen asli](docs/google-kalender-reporter.md). Sidik isi: 71b5a7b90251.
 
@@ -2373,5 +2438,107 @@ Reporter juga dapat memilih **Unduh acara (.ics)** dan mengimpornya lewat Google
 
 Lihat [panduan otorisasi Google](https://developers.google.com/identity/oauth2/web/guides/use-token-model), [daftar scope Calendar API](https://developers.google.com/workspace/calendar/api/auth), dan [referensi pembuatan acara](https://developers.google.com/workspace/calendar/api/v3/reference/events/insert).
 ```
+
+</details>
+
+### 40. docs/produksi.md
+
+Sumber: [buka dokumen asli](docs/produksi.md). Sidik isi: 84514567adab.
+
+<details>
+<summary>Memasang Ruang Redaksi di produksi</summary>
+
+````markdown
+# Memasang Ruang Redaksi di produksi
+
+Paket memuat dashboard hasil build, server HTTP dan API, alat cadangan, serta konfigurasi systemd dan origin Google untuk **dashboard-tim.pandanganjogja.com** pada AWS EC2 dengan CloudPanel. Jalankan satu instans Bun dengan disk lokal persisten untuk SQLite. Folder rilis dapat diganti tanpa memindahkan data. Hosting yang hanya menyajikan berkas statis tidak menjalankan API ini.
+
+## Konfigurasi EC2 yang aktif
+
+Pada 9 Desember 2026, situs CloudPanel bertipe **Node.js** dengan **App Port 4439**. Layanan `ruang-redaksi.service` berjalan dengan akun `pandanganjogja-dashboard-tim` pada loopback dan diaktifkan saat boot. Layanan membaca SQLite kerja pada `/home/pandanganjogja-dashboard-tim/htdocs/dashboard-tim.pandanganjogja.com/.data/ruang-redaksi.sqlite`. Rilis aktif adalah `cb5597950e26` di `/home/pandanganjogja-dashboard-tim/rilis-redaksi/`. Untuk pemeliharaan instans ini, gunakan jalur dan port tersebut. Contoh pemasangan pertama di bawah ditujukan untuk server baru.
+
+## Membuat paket
+
+Dari akar repositori, gunakan Bun 1.4.4 dan `tar`:
+
+```sh
+bun install --cwd apps/redaksi --frozen-lockfile
+bun run release
+```
+
+Isi `VITE_GOOGLE_CALENDAR_CLIENT_ID` dengan ID publik aplikasi web Google di lingkungan build atau di `apps/redaksi/.env.local`. Vite memasukkannya ke aplikasi kalender reporter. Bangun ulang paket jika ID kalender berubah. ID login dibaca server setiap kali layanan dimulai. Client secret tidak digunakan.
+
+Untuk membangun ulang rilis `cb5597950e26`, gunakan lockfile dari commit rilis, Bun 1.4.4, serta ID klien publik dari proyek Google Cloud Ruang Redaksi untuk login dan kalender. SHA-256 arsip yang dipasang di EC2 adalah `cb5597950e26b89260899d92be444814e75b52b30aababeb3faa53cfa79eccfc`. Nama arsip build baru dapat berbeda karena metadata waktu pada tar. Untuk membandingkan isi, cocokkan nama dan SHA-256 setiap berkas di dalam kedua arsip.
+
+Ambil arsip `artifacts/ruang-redaksi-<hash>.tar.gz` dan berkas `.sha256` pasangannya. Perintah rilis menjalankan tes aplikasi, membangun frontend dan server, mengekstrak paket ke direktori sementara, lalu menguji HTTP, sesi anonim, dan restart dari cadangan. Data kerja serta konfigurasi lokal tidak disertakan.
+
+## Pemasangan pertama pada AWS EC2 dengan CloudPanel
+
+Untuk sesi terminal manual, buka **EC2 → Instances** di AWS Console. Pilih instans dengan Public IPv4 `52.65.81.160`, lalu **Connect → EC2 Instance Connect**. Gunakan opsi IP publik dan nama pengguna Linux yang sesuai dengan instans. Setelah tersambung, periksa Bun, NGINX, layanan Ruang Redaksi, dan port 4438 sebelum memasang paket. [Panduan AWS](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-connect-methods.html)
+
+1. Di pengelola DNS zona `pandanganjogja.com`, record A `dashboard-tim` sudah terverifikasi mengarah ke IP EC2 `52.65.81.160`. Pertahankan record `www` untuk situs kantor. Jika alamat publik instans berubah, perbarui record subdomain. Siapkan systemd dan Bun 1.4.4 sesuai arsitektur instans. Unit layanan menggunakan executable Bun di `/usr/local/bin/bun` yang dapat dibaca pengguna layanan. Izinkan trafik web 80 dan 443 di security group EC2 dan firewall server. Bun mendengarkan di loopback port 4438.
+2. Salin arsip dan checksum ke direktori yang sama. Ganti `<hash>` pada contoh di bawah dengan nilai di nama berkas. Verifikasi dan ekstrak ke direktori rilis baru.
+
+   ```sh
+   arsip='ruang-redaksi-<hash>.tar.gz'
+   ```
+
+   Setelah variabel terisi nama arsip sebenarnya, jalankan:
+
+   ```sh
+   sha256sum -c "${arsip}.sha256"
+   rilis="/opt/ruang-redaksi/${arsip%.tar.gz}"
+   sudo mkdir -p "$rilis"
+   sudo tar -xzf "$arsip" -C "$rilis"
+   sudo chmod -R a+rX "$rilis"
+   sudo ln -sfnT "$rilis" /opt/ruang-redaksi/current
+   sudo install -m 0644 "$rilis/ruang-redaksi.service" /etc/systemd/system/ruang-redaksi.service
+   ```
+
+3. Pasang konfigurasi dari arsip. Isinya hanya origin yang disetujui dan ID publik klien login Google dari konfigurasi build. Pada instalasi pertama:
+
+   ```sh
+   sudo install -m 0600 "$rilis/ruang-redaksi.env" /etc/ruang-redaksi.env
+   ```
+
+   Unit menetapkan mode produksi dan jalur data `/var/lib/ruang-redaksi/team.sqlite` dengan `StateDirectory`. Pastikan disk tersebut persisten pada server pilihan tim.
+
+4. Mulai Bun dan periksa layanan lokal:
+
+   ```sh
+   sudo systemctl daemon-reload
+   sudo systemctl enable --now ruang-redaksi
+   curl --fail --head http://127.0.0.1:4438/healthz
+   ```
+
+5. Di **CloudPanel → Sites → Add Site → Create a Reverse Proxy**, gunakan domain `dashboard-tim.pandanganjogja.com` dan tujuan `http://127.0.0.1:4438`. Jika subdomain sudah memiliki situs, periksa konfigurasinya sebelum mengganti target. Pada vhost subdomain, pastikan NGINX meneruskan `Host` publik (`proxy_set_header Host $host;`) dan menghormati `Cache-Control: no-store` untuk `/api/`. [Menambahkan situs di CloudPanel](https://www.cloudpanel.io/docs/v2/frontend-area/add-site/)
+
+6. Setelah DNS mengarah ke EC2, buka situs tersebut di **SSL/TLS → Actions → New Let’s Encrypt Certificate → Create and Install**. Periksa bahwa HTTPS tepercaya dan `/api/session` memberi HTTP 200 untuk pengunjung yang belum masuk. [Sertifikat di CloudPanel](https://www.cloudpanel.io/docs/v2/frontend-area/tls/)
+
+## Mengaktifkan Google dan menerima rilis
+
+- Di Google Auth Platform, tambahkan `https://dashboard-tim.pandanganjogja.com` pada **Authorized JavaScript origins** untuk klien login dan kalender (jika berbeda). Aktifkan Google Calendar API di proyek klien kalender. Jika aplikasi OAuth berstatus Testing, masukkan akun tim yang perlu mengotorisasi kalender. Periksa status audience dan verifikasi scope sebelum membuka akses di luar pengguna uji. [Pengaturan klien web Google](https://developers.google.com/identity/gsi/web/guides/get-google-api-clientid) · [Konfigurasi kalender Ruang Redaksi](google-kalender-reporter.md)
+- Akses `https://dashboard-tim.pandanganjogja.com/healthz` dari luar server. Harapkan HTTP 200. Pasang pemantauan ke alamat ini. Respons 503 berarti layanan gagal membaca basis data. Periksa `journalctl -u ruang-redaksi` bila layanan gagal mulai.
+- Masuk melalui halaman utama sebagai Admin tim. Minta Widi dan Resti masuk, tetapkan profil keduanya, lalu kirim satu usulan uji dari HP Resti. Pastikan Widi bisa membukanya di laptop, menyetujuinya, dan memberi tugas. Coba alur kiriman dan pastikan sesi anggota lain hanya melihat data sesuai hak akses.
+- Resti atau Gigih dapat menghubungkan kalender dari tugas reporter mendatang. Periksa acara serta pengingat 24 jam, 12 jam, dan 1 jam. Sinkronisasi berjalan saat profil reporter terbuka dan izinnya aktif. Google Kalender kemudian mengirim pengingat untuk acara yang sudah tersimpan.
+- Demo lokal dapat dibuka melalui `?mode=demo`. Draf naskah disimpan per browser dan origin. Draf dari localhost tidak berpindah otomatis ke domain produksi.
+
+## Cadangan, pemulihan, dan pembaruan
+
+Simpan cadangan sebelum pembaruan dan secara berkala sesuai toleransi kehilangan data tim. Di bawah akun operator yang memiliki akses ke basis data dan direktori cadangan privat, jalankan:
+
+```sh
+sudo install -d -m 0700 /var/backups/ruang-redaksi
+sudo env RUANG_REDAKSI_DB=/var/lib/ruang-redaksi/team.sqlite \
+  /usr/local/bin/bun /opt/ruang-redaksi/current/backup.js \
+  "/var/backups/ruang-redaksi/team-$(date -u +%Y%m%dT%H%M%SZ).sqlite"
+```
+
+Perintah mengambil snapshot konsisten bersama perubahan dalam WAL dan memeriksa integritas salinan. Berkas tujuan harus baru. Simpan salinan terenkripsi di lokasi lain dengan akses terbatas. Cadangan mencakup naskah, identitas, dan data sesi.
+
+Uji pemulihan pada salinan di lokasi terpisah. Untuk pemulihan produksi, hentikan layanan, simpan basis lama bersama berkas WAL/SHM di lokasi privat, dan pasang snapshot sebagai `team.sqlite` pada direktori data bersih dengan kepemilikan serta izin yang sama. Mulai ulang layanan. Periksa health, login dan satu usulan yang seharusnya ada. Mengembalikan snapshot akan mengembalikan data dan penetapan akses ke waktu snapshot.
+
+Untuk pembaruan, simpan nama direktori rilis aktif dan snapshot data terlebih dahulu. Ekstrak paket terverifikasi ke direktori rilis baru, alihkan symlink `current`, lalu jalankan `sudo systemctl restart ruang-redaksi`. Verifikasi kembali health dan akses tim. Jika perlu kembali, arahkan `current` ke rilis sebelumnya. Jika skema data sudah tidak kompatibel, lakukan pemulihan terencana dari cadangan sebelum pembaruan dengan mempertimbangkan kiriman baru sejak saat itu.
+````
 
 </details>

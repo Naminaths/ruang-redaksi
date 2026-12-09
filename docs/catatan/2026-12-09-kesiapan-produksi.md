@@ -1,0 +1,45 @@
+# Persiapan produksi Ruang Redaksi
+
+Pada 9 Desember 2026 pengguna meminta dashboard disiapkan sampai dapat digunakan di produksi.
+
+## Implementasi dan pemeriksaan
+
+Agen memilih paket mandiri untuk runtime Bun dengan satu instans server dan SQLite persisten. Pengguna menentukan subdomain dashboard-tim pada pandanganjogja.com serta VPS AWS EC2 dengan CloudPanel. Paket dan panduan menggunakan origin tersebut, systemd untuk Bun, serta reverse proxy dan sertifikat di CloudPanel. Mode produksi memeriksa origin HTTPS, ID publik Google dan jalur absolut data sebelum membuka layanan. Operator dapat memeriksa kesiapan pada `/healthz` serta membuat cadangan SQLite saat aplikasi berjalan.
+
+Instalasi menggunakan lockfile Bun. Seluruh 40 pengujian lulus. Pengujian lokal mencakup alur akses tim dan produksi, build frontend dan backend, penyajian aset dari paket terpisah, pembatasan akses anonim, atribut cookie, pencadangan dan restart dari hasil pemulihan. Pengujian menggunakan data sementara. Pada ukuran 1440 px dan 390 px, Chromium membuka halaman masuk, beranda demo Widi, dan beranda demo Resti dari arsip final tanpa luapan horizontal atau galat JavaScript halaman. Isi konfigurasi rilis juga diperiksa untuk origin dashboard-tim dan format ID Google.
+
+## Status penerapan
+
+Panduan operator tersedia di [Pemasangan produksi](../produksi.md). Resolver lokal dan resolver publik Google mengembalikan NXDOMAIN untuk dashboard-tim.pandanganjogja.com pada pemeriksaan awal. Pemasangan di EC2, konfigurasi DNS, sertifikat, serta verifikasi login Google lintas perangkat menunggu akses ke target. Pemeriksaan lokal tidak mencatat deployment publik.
+
+Pengguna memberikan IP tujuan EC2 `52.65.81.160`. Pada pemeriksaan lanjutan, resolver lokal dan resolver publik Google sudah mengembalikan IP ini untuk `dashboard-tim.pandanganjogja.com`. Permintaan HTTPS ke `/healthz` berhenti saat negosiasi TLS sebelum menerima status HTTP. Konfigurasi alias OpenSSH pengguna di komputer ini kosong. Pemasangan dan pemeriksaan aplikasi di VPS masih menunggu jalur akses pengelolaan yang digunakan tim.
+
+Pengguna mengakses EC2 melalui Termius dengan kunci SSH yang telah tersimpan. Termius terpasang di komputer pengguna. Kontrol desktop menolak membuka aplikasi ini karena kebijakan produk, sehingga sesi SSH dan kondisi server belum dapat diperiksa dari chat. Langkah berikutnya adalah pemeriksaan awal oleh pengguna dari sesi Termius yang biasa digunakan.
+
+Pengguna kemudian memilih masuk SSH secara manual melalui AWS Console. Pilihan ini menggantikan Termius untuk langkah pemasangan berikutnya. Sesi dan kondisi instans belum terverifikasi.
+
+Pengguna melaporkan web sudah online pada subdomain produksi. Pemeriksaan dari luar VPS menunjukkan HTTP 301 menuju HTTPS. Server menyajikan satu sertifikat dengan subject dan issuer yang sama untuk dashboard-tim.pandanganjogja.com. Windows melaporkan UntrustedRoot dan Bun menolak rantai sertifikat. Halaman aplikasi, /healthz dan API belum dapat diverifikasi melalui HTTPS tepercaya. Langkah operasional berikutnya adalah memasang sertifikat publik untuk subdomain pada CloudPanel.
+
+Setelah pengguna memasang Let’s Encrypt, pemeriksaan publik berhasil memvalidasi TLS 1.3 dan sertifikat domain dari Let’s Encrypt yang berlaku hingga 9 Maret 2027. HTTP dialihkan dengan 301, halaman utama merespons 200. GET /healthz memberi 404 (Halaman tidak ditemukan). GET /api/session memberi 403 (Alamat ruang kerja tidak dikenali). Pada browser, halaman masuk memperlihatkan pesan yang sama dan tombol Coba lagi. Pemilihan akun Google dan login terautentikasi belum dapat diuji. Konfigurasi origin proses Bun, header Host dari NGINX, dan rilis yang dilayani masih perlu diverifikasi di EC2.
+
+Pengguna meminta panduan bertahap melalui terminal AWS Console dan CloudPanel hingga login Google dapat digunakan. Pemeriksaan ulang dari luar VPS masih menunjukkan 404 pada /healthz dan 403 pada /api/session. Langkah diagnosis pertama adalah membandingkan status layanan, proses yang mendengarkan pada port 4438, serta respons lokal untuk host publik. Hasil dari terminal pengguna masih diperlukan sebelum menentukan perubahan.
+
+Pengguna mengirim hasil pemeriksaan manual EC2. Unit ruang-redaksi.service berstatus not-found dan inactive. Bun (PID 42275 pada saat pemeriksaan) mendengarkan pada 127.0.0.1:4438. Untuk Host publik, permintaan langsung ke Bun juga mengembalikan 404 pada /healthz dan 403 pada /api/session. Langkah berikutnya adalah mengidentifikasi direktori kerja, pengelola proses, origin efektif saat peluncuran dan lokasi basis data aktif sebelum memperbarui layanan.
+
+Hasil SSH pengguna menunjukkan Bun berjalan dari apps/redaksi dalam direktori situs CloudPanel milik pandanganjogja-dashboard-tim. Proses berada pada session-120.scope dengan induk Bun. RUANG_REDAKSI_ORIGIN tidak tercantum pada environment awal proses. SQLite aktif beserta WAL dan SHM berada di .data/ruang-redaksi.sqlite di akar direktori situs. Langkah selanjutnya adalah membuat dan memverifikasi snapshot SQLite di luar htdocs serta memeriksa keberadaan /healthz pada kode di VPS. Cadangan dan pemeriksaan tersebut belum dikonfirmasi.
+
+Pengguna memverifikasi bahwa start.js pada VPS belum memiliki rute /healthz dan bahwa snapshot SQLite di direktori privat backup-redaksi-ey1hdzkx lolos pemeriksaan integritas. Agen memeriksa SHA-256 arsip lokal ruang-redaksi-cb5597950e26.tar.gz. Tahap berikutnya adalah mengunggah arsip ke direktori privat milik akun situs lalu memeriksa SHA-256 di EC2 sebelum uji rilis terpisah. Pengunggahan atau penggantian layanan belum dikonfirmasi.
+
+Pengguna melaporkan checksum arsip di VPS berstatus OK dan meminta panduan untuk menguji /healthz serta /api/session secara terpisah. Uji yang disiapkan memakai Bun pada loopback port 4439, origin dari paket, serta salinan sementara snapshot terverifikasi. Hasil pemeriksaan HTTP dari instans belum dilaporkan; login Google interaktif dan pengalihan trafik produksi belum diuji pada tahap ini.
+
+Pengguna melaporkan uji loopback di EC2 lulus pada salinan database: /healthz dan /api/session memberi 200, ID klien Google dan tantangan login tersedia. Tahap berikutnya adalah menempatkan rilis di luar htdocs serta menyiapkan unit systemd milik pengguna situs pada port 4439 yang menunjuk ke database kerja yang sudah ada. Unit belum dinyalakan dan belum ada pengalihan CloudPanel maupun verifikasi login Google interaktif.
+
+Atas permintaan pengguna, agen melanjutkan lewat komputer pada sesi AWS EC2 Instance Connect dan CloudPanel. Unit ruang-redaksi.service sudah terpasang. Agen memverifikasi pengguna layanan dan jalur SQLite kerja, menyalakan unit serta mengaktifkannya saat boot. Rilis cb5597950e26 lulus uji lokal pada data kerja. App Port situs Node.js di CloudPanel diubah dari 4438 ke 4439 setelah port sementara dikosongkan untuk validasi panel, lalu unit diaktifkan kembali. Pemeriksaan HTTPS dari luar AWS memberikan 200 pada /, /healthz dan /api/session, dengan ID Google, nonce dan cookie Secure/HttpOnly. Akses anonim ke /api/workspace dan /api/admin/accounts memperoleh 401. Browser menampilkan tombol Login dengan Google. Verifikasi sesi Google pengguna memerlukan alur interaktif.
+
+Percobaan tombol Login dengan Google di domain publik mencapai halaman Google tetapi menghasilkan 400 origin_mismatch. Pada Google Cloud milik akun tim, klien Ruang Redaksi hanya mendaftarkan dua origin lokal. Agen menyiapkan entri origin HTTPS produksi dan meminta konfirmasi penyimpanan daftar origin tepercaya.
+
+Pengguna menyetujui penambahan origin dan pengujian login. Setelah Google Cloud menampilkan OAuth client saved, pengujian baru melalui Helium mencapai pemilih akun Google. Akun Admin baku berhasil masuk dan aplikasi membuka /#admin dengan judul Beranda Admin, bagian Aktivitas tim, Kelola akses tim, serta tombol Keluar. Verifikasi login Admin pada domain produksi selesai.
+
+Pengguna menanyakan apakah perubahan GitHub otomatis diterapkan di VPS dan bagaimana praktik development, staging, serta production. HEAD main GitHub dan lokal sama pada 4643b06; commit tersebut belum memuat workflow GitHub Actions maupun skrip rilis produksi lokal. Deployment yang telah dilakukan menggunakan arsip rilis. Saran agen adalah menguji pull request, mengirim paket ke staging terisolasi, lalu mempromosikan paket yang sama ke production setelah persetujuan. Ini pembahasan alur, belum ada permintaan atau penerapan otomatisasi.
+
+Pengguna meminta peninjauan perubahan lokal serta commit dan push kode dan skrip rilis ke repositori GitHub agar versi produksi bisa dibangun ulang. Kandidat commit dibangun dari salinan bersih indeks Git dengan Bun 1.4.4, lockfile beku, dan ID klien publik untuk rilis. Setelah aturan akhir baris ditetapkan, seluruh 18 berkas di dalam paket hasil build identik byte demi byte dengan isi arsip produksi cb5597950e26. Semua 40 tes aplikasi dan uji paket HTTP, sesi anonim, pemulihan cadangan serta restart lulus. Arsip, berkas lingkungan lokal, dan basis data kerja dikecualikan dari commit.
