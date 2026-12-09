@@ -1,5 +1,5 @@
 import {useCallback, useEffect, useRef, useState} from 'react';
-import {ArrowRight, LogIn} from 'lucide-react';
+import {ArrowRight, Newspaper, Video} from 'lucide-react';
 import App, {Brand, OfficeLogo, OfficeSignature} from './App.jsx';
 import AccessAdmin, {TeamAccessPanel} from './AccessAdmin.jsx';
 import AdminHome from './AdminHome.jsx';
@@ -124,6 +124,9 @@ export default function TeamWorkspace({previewAllowed = false}) {
   const [error, setError] = useState('');
   const [checking, setChecking] = useState(true);
   const [signingIn, setSigningIn] = useState(false);
+  const [destination, setDestination] = useState('');
+  const localPreview = ['127.0.0.1', 'localhost', '[::1]'].includes(window.location.hostname);
+  const studioUrl = import.meta.env.VITE_STUDIO_LOGIN_URL || (localPreview ? 'http://127.0.0.1:4427/studio/' : '');
   const [route, setRoute] = useState(() => window.location.hash);
   const pending = useRef(false);
   const revision = useRef(0);
@@ -222,19 +225,27 @@ export default function TeamWorkspace({previewAllowed = false}) {
   return <main className="team-entry">
     <section className="team-login" aria-labelledby="team-title">
       <header className="team-signin-heading">
-        <Brand/>
         <OfficeLogo/>
-        <h1 id="team-title">Masuk ke ruang kerja</h1>
+        <h1 id="team-title">{destination === 'redaksi' ? 'Masuk ke Dashboard Redaksi' : 'Masuk ke ruang kerja'}</h1>
       </header>
-      <p>Masuk dengan akun Google Anda. Pengelola akan menetapkan peran pada akun baru.</p>
+      {!destination ? <nav className="team-destinations" aria-label="Pilih dashboard">
+        <Button onClick={() => setDestination('redaksi')}><Newspaper/>Dashboard Redaksi<ArrowRight/></Button>
+        {studioUrl ? <a href={studioUrl}><Video/>Dashboard Studio<ArrowRight/></a>
+          : <Button variant="outline" onClick={() => setDestination('studio')}><Video/>Dashboard Studio<ArrowRight/></Button>}
+      </nav> : <>
+      {destination === 'studio' ? <p role="status">Alamat masuk Studio belum tersedia.</p> : <div className="team-redaksi-signin">
       {error && <p className="team-signin-error" role="alert">{error}</p>}
       {checking || signingIn ? <p role="status">{signingIn ? 'Memeriksa akun Google…' : 'Memeriksa sesi…'}</p>
         : session?.clientId && session?.nonce
           ? <GoogleButton clientId={session.clientId} nonce={session.nonce} onCredential={login}/>
           : <div className="team-retry">
-            {session && <p role="status">Login Google belum dikonfigurasi. Hubungi pengelola Ruang Redaksi.</p>}
-            <Button variant="outline" onClick={() => check()}><LogIn size={16}/>Coba lagi</Button>
+            {session && <p role="status">Login Google belum tersedia di halaman ini.</p>}
+            {localPreview && <a href="https://dashboard-tim.pandanganjogja.com/">Buka login Redaksi produksi</a>}
+            <Button variant="outline" onClick={() => check()}>Coba lagi</Button>
           </div>}
+      </div>}
+      <Button variant="ghost" onClick={() => setDestination('')}>Kembali pilih dashboard</Button>
+      </>}
       {previewAllowed && <a className="team-demo-link" href="?mode=demo">Lihat demo dengan data contoh <ArrowRight size={16} aria-hidden="true"/></a>}
     </section>
   </main>;

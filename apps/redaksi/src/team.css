@@ -22,6 +22,13 @@
   text-align: center;
 }
 .team-signin-heading .brand { margin: 0; }
+.team-destinations { display: grid; gap: 12px; margin-top: 24px; }
+.team-destinations > :is(a, button) { display: flex; width: 100%; min-height: 46px; align-items: center; gap: 12px; justify-content: flex-start; padding-inline: 16px; }
+.team-destinations > a { border: 1px solid var(--line); border-radius: 8px; color: var(--ink); font-weight: 600; text-decoration: none; }
+.team-destinations svg { width: 18px; height: 18px; }
+.team-destinations svg:last-child { margin-inline-start: auto; }
+.team-redaksi-signin { margin-block: 20px 8px; }
+.team-retry { display: grid; gap: 8px; }
 .team-login h1 { margin: 0; font-size: clamp(1.8rem, 6vw, 2.25rem); line-height: 1.15; letter-spacing: -.03em; }
 .team-login p { margin: 12px 0 20px; color: var(--muted); }
 .team-google { max-width: 100%; overflow: hidden; }
