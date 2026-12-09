@@ -1,0 +1,25 @@
+[Unit]
+Description=Ruang Redaksi Staging
+After=network.target
+ConditionPathExists=/srv/ruang-redaksi-staging/current/server/start.js
+
+[Service]
+User=rr-stage
+Group=rr-stage
+WorkingDirectory=/srv/ruang-redaksi-staging/current
+EnvironmentFile=/etc/ruang-redaksi-staging.env
+Environment=NODE_ENV=production HOST=127.0.0.1 PORT=4440
+Environment=RUANG_REDAKSI_DB=/var/lib/ruang-redaksi-staging/team.sqlite
+ExecStart=/usr/local/lib/ruang-redaksi-staging/bun server/start.js
+StateDirectory=ruang-redaksi-staging
+StateDirectoryMode=0700
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

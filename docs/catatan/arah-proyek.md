@@ -61,3 +61,5 @@ Tab browser Ruang Redaksi memakai [huruf P dari logo resmi Pandangan Jogja](2026
 Logo resmi berpindah dari atas judul ke [bagian bawah navigasi desktop dan HP](2026-12-08-logo-pandangan-jogja.md#posisi-logo-dalam-navigasi). Pada [halaman login dan Beranda Admin](2026-12-08-logo-pandangan-jogja.md#posisi-logo-pada-login-dan-beranda-admin), logo diletakkan di bawah konten dengan perataan dan ukuran yang sama.
 
 Pengguna menetapkan dashboard-tim.pandanganjogja.com di AWS EC2 dengan CloudPanel sebagai tujuan produksi Ruang Redaksi. Paket rilis memisahkan kode aplikasi dari data tim yang disimpan pada disk persisten. [Persiapan dan verifikasi produksi](2026-12-09-kesiapan-produksi.md)
+
+Mulai 9 Desember 2026, perubahan pada main ditujukan ke staging setelah tes dan build. Rilis produksi memerlukan persetujuan Naminaths. Lihat [keputusan CI dan staging](2026-12-09-ci-staging.md).
