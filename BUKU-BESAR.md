@@ -2,7 +2,7 @@
 
 Dokumen gabungan otomatis. Ringkasan arah disusun pada 16 November 2026 (Asia/Jakarta).
 
-Buku ini menyatukan **43 dokumen sumber**. Bagian awal berisi arah dan keputusan; bagian akhir menyimpan isi lengkap seluruh sumber, termasuk riwayat yang sudah diganti.
+Buku ini menyatukan **44 dokumen sumber**. Bagian awal berisi arah dan keputusan; bagian akhir menyimpan isi lengkap seluruh sumber, termasuk riwayat yang sudah diganti.
 
 Jangan mengedit hasil gabungan ini langsung. Ubah [arah proyek](docs/catatan/arah-proyek.md), tambahkan catatan di docs/catatan/, atau perbarui dokumen sumber, lalu jalankan bun run notes:sync. Saat bun run dev aktif, perubahan catatan digabung otomatis; bun run build juga melakukan sinkronisasi.
 
@@ -82,6 +82,8 @@ Mulai 9 Desember 2026, perubahan pada main ditujukan ke staging setelah tes dan 
 
 Tugas naskah yang sudah disetujui kini otomatis selesai setelah seluruh produk tayang. Aturan ini menggantikan alur yang berhenti pada Naskah disetujui. Lihat [penyelesaian tugas setelah publikasi](docs/catatan/2026-12-09-status-tugas-terbit.md).
 
+Domain produksi kini dikhususkan untuk ruang kerja tim. Uji alur memakai demo lokal atau staging. [Keputusan produksi tanpa demo](docs/catatan/2026-12-09-produksi-tanpa-demo.md)
+
 ## Daftar sumber
 
 Sidik isi berubah ketika isi sumber berubah. Daftar dan salinan di bawah dibuat ulang dari berkas yang tersedia; tanggal berkas bukan bukti persetujuan atau verifikasi.
@@ -125,12 +127,13 @@ Sidik isi berubah ketika isi sumber berubah. Daftar dan salinan di bawah dibuat 
 | 35 | [docs/catatan/2026-12-08-smooth-tabs.md](docs/catatan/2026-12-08-smooth-tabs.md) | c2128facc538 |
 | 36 | [docs/catatan/2026-12-09-ci-staging.md](docs/catatan/2026-12-09-ci-staging.md) | a9f846a74fbf |
 | 37 | [docs/catatan/2026-12-09-kesiapan-produksi.md](docs/catatan/2026-12-09-kesiapan-produksi.md) | 1ca83f10974c |
-| 38 | [docs/catatan/2026-12-09-status-tugas-terbit.md](docs/catatan/2026-12-09-status-tugas-terbit.md) | fce102443742 |
-| 39 | [docs/catatan/arah-proyek.md](docs/catatan/arah-proyek.md) | 46cfdbf9f858 |
-| 40 | [docs/concepts_brief.md](docs/concepts_brief.md) | b2da72becb3e |
-| 41 | [docs/google-kalender-reporter.md](docs/google-kalender-reporter.md) | 71b5a7b90251 |
-| 42 | [docs/produksi.md](docs/produksi.md) | 84514567adab |
-| 43 | [docs/staging.md](docs/staging.md) | 3a3cf27a9ddf |
+| 38 | [docs/catatan/2026-12-09-produksi-tanpa-demo.md](docs/catatan/2026-12-09-produksi-tanpa-demo.md) | 82c53f6f6c0a |
+| 39 | [docs/catatan/2026-12-09-status-tugas-terbit.md](docs/catatan/2026-12-09-status-tugas-terbit.md) | fce102443742 |
+| 40 | [docs/catatan/arah-proyek.md](docs/catatan/arah-proyek.md) | c09b52f68401 |
+| 41 | [docs/concepts_brief.md](docs/concepts_brief.md) | b2da72becb3e |
+| 42 | [docs/google-kalender-reporter.md](docs/google-kalender-reporter.md) | 71b5a7b90251 |
+| 43 | [docs/produksi.md](docs/produksi.md) | b965bea763ef |
+| 44 | [docs/staging.md](docs/staging.md) | 3a3cf27a9ddf |
 
 ## Arsip lengkap catatan
 
@@ -2318,7 +2321,22 @@ Pengguna meminta peninjauan perubahan lokal serta commit dan push kode dan skrip
 
 </details>
 
-### 38. docs/catatan/2026-12-09-status-tugas-terbit.md
+### 38. docs/catatan/2026-12-09-produksi-tanpa-demo.md
+
+Sumber: [buka dokumen asli](docs/catatan/2026-12-09-produksi-tanpa-demo.md). Sidik isi: 82c53f6f6c0a.
+
+<details>
+<summary>Produksi khusus ruang kerja tim</summary>
+
+```markdown
+# Produksi khusus ruang kerja tim
+
+Pengguna meminta akses demo dihapus dari produksi agar dashboard digunakan untuk pekerjaan tim. Keputusan ini menggantikan pengujian demo pada domain produksi. Pratinjau lokal dan staging tetap tersedia untuk uji alur editorial. Produksi memakai login Google, profil yang diberikan server, dan database kerja. Tautan demo lama diarahkan ke halaman utama.
+```
+
+</details>
+
+### 39. docs/catatan/2026-12-09-status-tugas-terbit.md
 
 Sumber: [buka dokumen asli](docs/catatan/2026-12-09-status-tugas-terbit.md). Sidik isi: fce102443742.
 
@@ -2339,9 +2357,9 @@ Verifikasi lokal memakai database uji sementara. Seluruh 41 tes lulus, termasuk 
 
 </details>
 
-### 39. docs/catatan/arah-proyek.md
+### 40. docs/catatan/arah-proyek.md
 
-Sumber: [buka dokumen asli](docs/catatan/arah-proyek.md). Sidik isi: 46cfdbf9f858.
+Sumber: [buka dokumen asli](docs/catatan/arah-proyek.md). Sidik isi: c09b52f68401.
 
 <details>
 <summary>Arah Ruang Redaksi</summary>
@@ -2414,11 +2432,13 @@ Pengguna menetapkan dashboard-tim.pandanganjogja.com di AWS EC2 dengan CloudPane
 Mulai 9 Desember 2026, perubahan pada main ditujukan ke staging setelah tes dan build. Rilis produksi memerlukan persetujuan Naminaths. Lihat [keputusan CI dan staging](2026-12-09-ci-staging.md).
 
 Tugas naskah yang sudah disetujui kini otomatis selesai setelah seluruh produk tayang. Aturan ini menggantikan alur yang berhenti pada Naskah disetujui. Lihat [penyelesaian tugas setelah publikasi](2026-12-09-status-tugas-terbit.md).
+
+Domain produksi kini dikhususkan untuk ruang kerja tim. Uji alur memakai demo lokal atau staging. [Keputusan produksi tanpa demo](2026-12-09-produksi-tanpa-demo.md)
 ```
 
 </details>
 
-### 40. docs/concepts_brief.md
+### 41. docs/concepts_brief.md
 
 Sumber: [buka dokumen asli](docs/concepts_brief.md). Sidik isi: b2da72becb3e.
 
@@ -2463,7 +2483,7 @@ The user chose current status when browsing earlier dates. Reconstructing status
 
 </details>
 
-### 41. docs/google-kalender-reporter.md
+### 42. docs/google-kalender-reporter.md
 
 Sumber: [buka dokumen asli](docs/google-kalender-reporter.md). Sidik isi: 71b5a7b90251.
 
@@ -2494,9 +2514,9 @@ Lihat [panduan otorisasi Google](https://developers.google.com/identity/oauth2/w
 
 </details>
 
-### 42. docs/produksi.md
+### 43. docs/produksi.md
 
-Sumber: [buka dokumen asli](docs/produksi.md). Sidik isi: 84514567adab.
+Sumber: [buka dokumen asli](docs/produksi.md). Sidik isi: b965bea763ef.
 
 <details>
 <summary>Memasang Ruang Redaksi di produksi</summary>
@@ -2574,7 +2594,7 @@ Untuk sesi terminal manual, buka **EC2 → Instances** di AWS Console. Pilih ins
 - Akses `https://dashboard-tim.pandanganjogja.com/healthz` dari luar server. Harapkan HTTP 200. Pasang pemantauan ke alamat ini. Respons 503 berarti layanan gagal membaca basis data. Periksa `journalctl -u ruang-redaksi` bila layanan gagal mulai.
 - Masuk melalui halaman utama sebagai Admin tim. Minta Widi dan Resti masuk, tetapkan profil keduanya, lalu kirim satu usulan uji dari HP Resti. Pastikan Widi bisa membukanya di laptop, menyetujuinya, dan memberi tugas. Coba alur kiriman dan pastikan sesi anggota lain hanya melihat data sesuai hak akses.
 - Resti atau Gigih dapat menghubungkan kalender dari tugas reporter mendatang. Periksa acara serta pengingat 24 jam, 12 jam, dan 1 jam. Sinkronisasi berjalan saat profil reporter terbuka dan izinnya aktif. Google Kalender kemudian mengirim pengingat untuk acara yang sudah tersimpan.
-- Demo lokal dapat dibuka melalui `?mode=demo`. Draf naskah disimpan per browser dan origin. Draf dari localhost tidak berpindah otomatis ke domain produksi.
+- Produksi membuka ruang kerja melalui sesi Google. Tautan demo lama diarahkan ke halaman utama. Demo tersedia di localhost dan staging untuk pengujian. Draf pengguna tetap disimpan per browser dan origin.
 
 ## Cadangan, pemulihan, dan pembaruan
 
@@ -2596,7 +2616,7 @@ Untuk pembaruan, simpan nama direktori rilis aktif dan snapshot data terlebih da
 
 </details>
 
-### 43. docs/staging.md
+### 44. docs/staging.md
 
 Sumber: [buka dokumen asli](docs/staging.md). Sidik isi: 3a3cf27a9ddf.
 

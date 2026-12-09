@@ -70,7 +70,7 @@ Untuk sesi terminal manual, buka **EC2 → Instances** di AWS Console. Pilih ins
 - Akses `https://dashboard-tim.pandanganjogja.com/healthz` dari luar server. Harapkan HTTP 200. Pasang pemantauan ke alamat ini. Respons 503 berarti layanan gagal membaca basis data. Periksa `journalctl -u ruang-redaksi` bila layanan gagal mulai.
 - Masuk melalui halaman utama sebagai Admin tim. Minta Widi dan Resti masuk, tetapkan profil keduanya, lalu kirim satu usulan uji dari HP Resti. Pastikan Widi bisa membukanya di laptop, menyetujuinya, dan memberi tugas. Coba alur kiriman dan pastikan sesi anggota lain hanya melihat data sesuai hak akses.
 - Resti atau Gigih dapat menghubungkan kalender dari tugas reporter mendatang. Periksa acara serta pengingat 24 jam, 12 jam, dan 1 jam. Sinkronisasi berjalan saat profil reporter terbuka dan izinnya aktif. Google Kalender kemudian mengirim pengingat untuk acara yang sudah tersimpan.
-- Demo lokal dapat dibuka melalui `?mode=demo`. Draf naskah disimpan per browser dan origin. Draf dari localhost tidak berpindah otomatis ke domain produksi.
+- Produksi membuka ruang kerja melalui sesi Google. Tautan demo lama diarahkan ke halaman utama. Demo tersedia di localhost dan staging untuk pengujian. Draf pengguna tetap disimpan per browser dan origin.
 
 ## Cadangan, pemulihan, dan pembaruan
 

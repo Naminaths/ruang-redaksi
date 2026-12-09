@@ -1,5 +1,6 @@
 import {expect, test} from 'bun:test';
-import {createTasks, replayTaskEvents, updateTask} from '../src/model.js';
+import {replayTaskEvents, updateTask} from '../src/model.js';
+import {createTasks} from '../src/demo-workspace.js';
 import {publicationStatus} from '../src/publication.js';
 
 test('dua kanal mempertahankan versi dan tanggal publikasinya sendiri', () => {

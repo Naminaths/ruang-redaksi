@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test';
-import { agendaRange, createTasks, members, periodTasks, priorityTask, shiftAgendaDate, todayWib, updateTask, visibleTasks } from '../src/model.js';
+import { agendaRange, members, periodTasks, priorityTask, shiftAgendaDate, todayWib, updateTask, visibleTasks } from '../src/model.js';
+import {createTasks} from '../src/demo-workspace.js';
 
 const day = '2026-11-30';
 
