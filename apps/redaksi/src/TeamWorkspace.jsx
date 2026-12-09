@@ -1,6 +1,6 @@
 import {useCallback, useEffect, useRef, useState} from 'react';
 import {ArrowRight, LogIn} from 'lucide-react';
-import App, {Brand, OfficeSignature} from './App.jsx';
+import App, {Brand, OfficeLogo, OfficeSignature} from './App.jsx';
 import AccessAdmin, {TeamAccessPanel} from './AccessAdmin.jsx';
 import AdminHome from './AdminHome.jsx';
 import {Button} from './components/ui/button';
@@ -221,8 +221,11 @@ export default function TeamWorkspace({previewAllowed = false}) {
   </main>;
   return <main className="team-entry">
     <section className="team-login" aria-labelledby="team-title">
-      <Brand/>
-      <h1 id="team-title">Masuk ke ruang kerja</h1>
+      <header className="team-signin-heading">
+        <Brand/>
+        <OfficeLogo/>
+        <h1 id="team-title">Masuk ke ruang kerja</h1>
+      </header>
       <p>Masuk dengan akun Google Anda. Pengelola akan menetapkan peran pada akun baru.</p>
       {error && <p className="team-signin-error" role="alert">{error}</p>}
       {checking || signingIn ? <p role="status">{signingIn ? 'Memeriksa akun Google…' : 'Memeriksa sesi…'}</p>
@@ -233,7 +236,6 @@ export default function TeamWorkspace({previewAllowed = false}) {
             <Button variant="outline" onClick={() => check()}><LogIn size={16}/>Coba lagi</Button>
           </div>}
       {previewAllowed && <a className="team-demo-link" href="?mode=demo">Lihat demo dengan data contoh <ArrowRight size={16} aria-hidden="true"/></a>}
-      <OfficeSignature/>
     </section>
   </main>;
 }

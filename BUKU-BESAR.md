@@ -2,7 +2,7 @@
 
 Dokumen gabungan otomatis. Ringkasan arah disusun pada 16 November 2026 (Asia/Jakarta).
 
-Buku ini menyatukan **44 dokumen sumber**. Bagian awal berisi arah dan keputusan; bagian akhir menyimpan isi lengkap seluruh sumber, termasuk riwayat yang sudah diganti.
+Buku ini menyatukan **45 dokumen sumber**. Bagian awal berisi arah dan keputusan; bagian akhir menyimpan isi lengkap seluruh sumber, termasuk riwayat yang sudah diganti.
 
 Jangan mengedit hasil gabungan ini langsung. Ubah [arah proyek](docs/catatan/arah-proyek.md), tambahkan catatan di docs/catatan/, atau perbarui dokumen sumber, lalu jalankan bun run notes:sync. Saat bun run dev aktif, perubahan catatan digabung otomatis; bun run build juga melakukan sinkronisasi.
 
@@ -84,6 +84,8 @@ Tugas naskah yang sudah disetujui kini otomatis selesai setelah seluruh produk t
 
 Domain produksi kini dikhususkan untuk ruang kerja tim. Uji alur memakai demo lokal atau staging. [Keputusan produksi tanpa demo](docs/catatan/2026-12-09-produksi-tanpa-demo.md)
 
+Pada kartu masuk, keputusan 9 Desember menggantikan posisi logo di footer tanggal 8 Desember. Logo Pandangan Jogja berada di tengah, tepat di atas judul masuk. [Posisi logo pada kartu masuk](docs/catatan/2026-12-09-logo-login.md)
+
 ## Daftar sumber
 
 Sidik isi berubah ketika isi sumber berubah. Daftar dan salinan di bawah dibuat ulang dari berkas yang tersedia; tanggal berkas bukan bukti persetujuan atau verifikasi.
@@ -127,13 +129,14 @@ Sidik isi berubah ketika isi sumber berubah. Daftar dan salinan di bawah dibuat 
 | 35 | [docs/catatan/2026-12-08-smooth-tabs.md](docs/catatan/2026-12-08-smooth-tabs.md) | c2128facc538 |
 | 36 | [docs/catatan/2026-12-09-ci-staging.md](docs/catatan/2026-12-09-ci-staging.md) | a9f846a74fbf |
 | 37 | [docs/catatan/2026-12-09-kesiapan-produksi.md](docs/catatan/2026-12-09-kesiapan-produksi.md) | 1ca83f10974c |
-| 38 | [docs/catatan/2026-12-09-produksi-tanpa-demo.md](docs/catatan/2026-12-09-produksi-tanpa-demo.md) | 82c53f6f6c0a |
-| 39 | [docs/catatan/2026-12-09-status-tugas-terbit.md](docs/catatan/2026-12-09-status-tugas-terbit.md) | fce102443742 |
-| 40 | [docs/catatan/arah-proyek.md](docs/catatan/arah-proyek.md) | c09b52f68401 |
-| 41 | [docs/concepts_brief.md](docs/concepts_brief.md) | b2da72becb3e |
-| 42 | [docs/google-kalender-reporter.md](docs/google-kalender-reporter.md) | 71b5a7b90251 |
-| 43 | [docs/produksi.md](docs/produksi.md) | b965bea763ef |
-| 44 | [docs/staging.md](docs/staging.md) | 3a3cf27a9ddf |
+| 38 | [docs/catatan/2026-12-09-logo-login.md](docs/catatan/2026-12-09-logo-login.md) | 283de25f42d9 |
+| 39 | [docs/catatan/2026-12-09-produksi-tanpa-demo.md](docs/catatan/2026-12-09-produksi-tanpa-demo.md) | 82c53f6f6c0a |
+| 40 | [docs/catatan/2026-12-09-status-tugas-terbit.md](docs/catatan/2026-12-09-status-tugas-terbit.md) | fce102443742 |
+| 41 | [docs/catatan/arah-proyek.md](docs/catatan/arah-proyek.md) | 62bcd86e2c5c |
+| 42 | [docs/concepts_brief.md](docs/concepts_brief.md) | b2da72becb3e |
+| 43 | [docs/google-kalender-reporter.md](docs/google-kalender-reporter.md) | 71b5a7b90251 |
+| 44 | [docs/produksi.md](docs/produksi.md) | b965bea763ef |
+| 45 | [docs/staging.md](docs/staging.md) | 3a3cf27a9ddf |
 
 ## Arsip lengkap catatan
 
@@ -2321,7 +2324,24 @@ Pengguna meminta peninjauan perubahan lokal serta commit dan push kode dan skrip
 
 </details>
 
-### 38. docs/catatan/2026-12-09-produksi-tanpa-demo.md
+### 38. docs/catatan/2026-12-09-logo-login.md
+
+Sumber: [buka dokumen asli](docs/catatan/2026-12-09-logo-login.md). Sidik isi: 283de25f42d9.
+
+<details>
+<summary>Posisi logo pada kartu masuk</summary>
+
+```markdown
+# Posisi logo pada kartu masuk
+
+Pengguna meminta logo Pandangan Jogja diletakkan rata tengah di atas judul “Masuk ke ruang kerja”. Header kartu masuk kini menempatkan logo resmi di antara nama aplikasi dan judul. Ini menggantikan penempatan logo di bawah tombol pada kartu masuk tanggal 8 Desember.
+
+Verifikasi lokal pada lebar 320, 669, dan 1440 piksel menunjukkan logo tepat di tengah kartu, berjarak 16 piksel dari judul, dan halaman muat tanpa gulir horizontal. Build berhasil dan 42 tes lulus.
+```
+
+</details>
+
+### 39. docs/catatan/2026-12-09-produksi-tanpa-demo.md
 
 Sumber: [buka dokumen asli](docs/catatan/2026-12-09-produksi-tanpa-demo.md). Sidik isi: 82c53f6f6c0a.
 
@@ -2336,7 +2356,7 @@ Pengguna meminta akses demo dihapus dari produksi agar dashboard digunakan untuk
 
 </details>
 
-### 39. docs/catatan/2026-12-09-status-tugas-terbit.md
+### 40. docs/catatan/2026-12-09-status-tugas-terbit.md
 
 Sumber: [buka dokumen asli](docs/catatan/2026-12-09-status-tugas-terbit.md). Sidik isi: fce102443742.
 
@@ -2357,9 +2377,9 @@ Verifikasi lokal memakai database uji sementara. Seluruh 41 tes lulus, termasuk 
 
 </details>
 
-### 40. docs/catatan/arah-proyek.md
+### 41. docs/catatan/arah-proyek.md
 
-Sumber: [buka dokumen asli](docs/catatan/arah-proyek.md). Sidik isi: c09b52f68401.
+Sumber: [buka dokumen asli](docs/catatan/arah-proyek.md). Sidik isi: 62bcd86e2c5c.
 
 <details>
 <summary>Arah Ruang Redaksi</summary>
@@ -2434,11 +2454,13 @@ Mulai 9 Desember 2026, perubahan pada main ditujukan ke staging setelah tes dan 
 Tugas naskah yang sudah disetujui kini otomatis selesai setelah seluruh produk tayang. Aturan ini menggantikan alur yang berhenti pada Naskah disetujui. Lihat [penyelesaian tugas setelah publikasi](2026-12-09-status-tugas-terbit.md).
 
 Domain produksi kini dikhususkan untuk ruang kerja tim. Uji alur memakai demo lokal atau staging. [Keputusan produksi tanpa demo](2026-12-09-produksi-tanpa-demo.md)
+
+Pada kartu masuk, keputusan 9 Desember menggantikan posisi logo di footer tanggal 8 Desember. Logo Pandangan Jogja berada di tengah, tepat di atas judul masuk. [Posisi logo pada kartu masuk](2026-12-09-logo-login.md)
 ```
 
 </details>
 
-### 41. docs/concepts_brief.md
+### 42. docs/concepts_brief.md
 
 Sumber: [buka dokumen asli](docs/concepts_brief.md). Sidik isi: b2da72becb3e.
 
@@ -2483,7 +2505,7 @@ The user chose current status when browsing earlier dates. Reconstructing status
 
 </details>
 
-### 42. docs/google-kalender-reporter.md
+### 43. docs/google-kalender-reporter.md
 
 Sumber: [buka dokumen asli](docs/google-kalender-reporter.md). Sidik isi: 71b5a7b90251.
 
@@ -2514,7 +2536,7 @@ Lihat [panduan otorisasi Google](https://developers.google.com/identity/oauth2/w
 
 </details>
 
-### 43. docs/produksi.md
+### 44. docs/produksi.md
 
 Sumber: [buka dokumen asli](docs/produksi.md). Sidik isi: b965bea763ef.
 
@@ -2616,7 +2638,7 @@ Untuk pembaruan, simpan nama direktori rilis aktif dan snapshot data terlebih da
 
 </details>
 
-### 44. docs/staging.md
+### 45. docs/staging.md
 
 Sumber: [buka dokumen asli](docs/staging.md). Sidik isi: 3a3cf27a9ddf.
 

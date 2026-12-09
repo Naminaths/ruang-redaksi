@@ -67,3 +67,5 @@ Mulai 9 Desember 2026, perubahan pada main ditujukan ke staging setelah tes dan 
 Tugas naskah yang sudah disetujui kini otomatis selesai setelah seluruh produk tayang. Aturan ini menggantikan alur yang berhenti pada Naskah disetujui. Lihat [penyelesaian tugas setelah publikasi](2026-12-09-status-tugas-terbit.md).
 
 Domain produksi kini dikhususkan untuk ruang kerja tim. Uji alur memakai demo lokal atau staging. [Keputusan produksi tanpa demo](2026-12-09-produksi-tanpa-demo.md)
+
+Pada kartu masuk, keputusan 9 Desember menggantikan posisi logo di footer tanggal 8 Desember. Logo Pandangan Jogja berada di tengah, tepat di atas judul masuk. [Posisi logo pada kartu masuk](2026-12-09-logo-login.md)

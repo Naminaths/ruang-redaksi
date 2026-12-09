@@ -15,6 +15,13 @@
   box-shadow: var(--panel-shadow);
 }
 .team-login .brand { margin: 0 0 32px; padding: 0; }
+.team-signin-heading {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  text-align: center;
+}
+.team-signin-heading .brand { margin: 0; }
 .team-login h1 { margin: 0; font-size: clamp(1.8rem, 6vw, 2.25rem); line-height: 1.15; letter-spacing: -.03em; }
 .team-login p { margin: 12px 0 20px; color: var(--muted); }
 .team-google { max-width: 100%; overflow: hidden; }
