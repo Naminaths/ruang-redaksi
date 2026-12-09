@@ -121,7 +121,7 @@ Sidik isi berubah ketika isi sumber berubah. Daftar dan salinan di bawah dibuat 
 | 33 | [docs/catatan/2026-12-08-rancangan-editor-tiptap.md](docs/catatan/2026-12-08-rancangan-editor-tiptap.md) | 3c3341003f55 |
 | 34 | [docs/catatan/2026-12-08-ruang-kerja-tim.md](docs/catatan/2026-12-08-ruang-kerja-tim.md) | 267608a3542f |
 | 35 | [docs/catatan/2026-12-08-smooth-tabs.md](docs/catatan/2026-12-08-smooth-tabs.md) | c2128facc538 |
-| 36 | [docs/catatan/2026-12-09-ci-staging.md](docs/catatan/2026-12-09-ci-staging.md) | b80aaa7ad1e8 |
+| 36 | [docs/catatan/2026-12-09-ci-staging.md](docs/catatan/2026-12-09-ci-staging.md) | a9f846a74fbf |
 | 37 | [docs/catatan/2026-12-09-kesiapan-produksi.md](docs/catatan/2026-12-09-kesiapan-produksi.md) | 1ca83f10974c |
 | 38 | [docs/catatan/arah-proyek.md](docs/catatan/arah-proyek.md) | d10556501485 |
 | 39 | [docs/concepts_brief.md](docs/concepts_brief.md) | b2da72becb3e |
@@ -2239,7 +2239,7 @@ Uji browser memakai desktop selebar 999 piksel dan emulasi HP selebar 320 serta 
 
 ### 36. docs/catatan/2026-12-09-ci-staging.md
 
-Sumber: [buka dokumen asli](docs/catatan/2026-12-09-ci-staging.md). Sidik isi: b80aaa7ad1e8.
+Sumber: [buka dokumen asli](docs/catatan/2026-12-09-ci-staging.md). Sidik isi: a9f846a74fbf.
 
 <details>
 <summary>GitHub Actions dan staging Ruang Redaksi</summary>
@@ -2252,6 +2252,8 @@ Pengguna meminta tes dan build untuk setiap pull request serta deployment otomat
 Pengguna menyetujui subdomain staging-dashboard-tim pada EC2 yang sama dengan akun Linux, layanan, database dan kredensial deploy tersendiri. Pengguna menyetujui DNS staging, penambahan origin Google dan publikasi perubahan workflow di repository publik yang sekarang digunakan.
 
 Workflow, penerima paket dan pemasang layanan disiapkan pada branch codex/ci-staging. DNS dan origin staging sudah disimpan. Konfigurasi dan cara memeriksa hasil rilis tersedia di docs/staging.md dan riwayat GitHub Actions.
+
+Verifikasi di EC2 dan GitHub pada 9 Desember 2026. [Tes PR pertama](https://github.com/Naminaths/ruang-redaksi/actions/runs/48240559150) lulus. Sesudah merge, [deploy pertama dari main](https://github.com/Naminaths/ruang-redaksi/actions/runs/48240681778) lulus, termasuk pemeriksaan HTTPS dan sesi anonim. Proses staging membuka `/var/lib/ruang-redaksi-staging/team.sqlite`. Proses produksi tetap menjalankan rilis `cb5597950e26` dengan database kerja terpisah. Kedua pemeriksaan kesehatan mengembalikan HTTP 200.
 ```
 
 </details>

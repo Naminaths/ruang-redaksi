@@ -7,3 +7,5 @@ apps/redaksi/public/source-sans-3-LICENSE.txt text eol=crlf
 
 deploy/staging/* text eol=lf
 .github/workflows/*.yml text eol=lf
+
+BUKU-BESAR.md text eol=lf
