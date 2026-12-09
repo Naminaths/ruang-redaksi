@@ -15,28 +15,13 @@ import Report from './Report.jsx';
 import Calendar from './Calendar.jsx';
 import Home from './Home.jsx';
 import TaskDetail from './TaskDetail.jsx';
-import {createTasks, members, replayTaskEvents, shiftAgendaDate, todayWib, updateTask, visibleTasks} from './model.js';
+import {members, shiftAgendaDate, todayWib, updateTask, visibleTasks} from './model.js';
 
 const fullDate = new Intl.DateTimeFormat('id-ID', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta'});
 
 function previewMember() {
   const id = new URLSearchParams(window.location.search).get('anggota');
   return members.find(person => person.id === id) || members[0];
-}
-
-function readWorkspace(day) {
-  const original = createTasks(day);
-  const key = 'pj-redaksi-mandiri:agenda-v1:' + day;
-  const stored = window.localStorage.getItem(key);
-  if (stored === null) return {key, tasks: original, events: []};
-  const events = JSON.parse(stored);
-  const tasks = replayTaskEvents(original, events);
-  return {key, tasks, events};
-}
-
-function initialTasks(day) {
-  try { return readWorkspace(day).tasks; }
-  catch { return createTasks(day); }
 }
 
 function navigation(head) {
@@ -189,11 +174,11 @@ function timeGreeting(now = new Date()) {
   return greetings.sore;
 }
 
-export default function App({team = null}) {
-  const demo = team === null;
+export default function App({team, preview}) {
+  const demo = Boolean(preview);
   const [greeting, setGreeting] = useState(timeGreeting);
   const [day, setDay] = useState(todayWib);
-  const [tasks, setTasks] = useState(() => demo ? initialTasks(day) : []);
+  const [tasks, setTasks] = useState(() => demo ? preview.initialTasks(day) : []);
   const [demoMember, setMember] = useState(() => demo ? previewMember() : null);
   const member = demo ? demoMember : team.member;
   const [section, setSection] = useState(() => window.location.hash.slice(1) || 'beranda');
@@ -281,13 +266,13 @@ export default function App({team = null}) {
       }
     }
     function sync(event) {
-      if (event.key === null || event.key === 'pj-redaksi-mandiri:agenda-v1:' + day) setTasks(initialTasks(day));
+      if (event.key === null || event.key === 'pj-redaksi-mandiri:agenda-v1:' + day) setTasks(preview.initialTasks(day));
     }
     function refreshClock() {
       const now = new Date();
       setGreeting(timeGreeting(now));
       const next = todayWib(now);
-      if (next !== day) {setDay(next); if (demo) setTasks(initialTasks(next)); setDetail(null);}
+      if (next !== day) {setDay(next); if (demo) setTasks(preview.initialTasks(next)); setDetail(null);}
     }
     const timer = window.setInterval(refreshClock, 60000);
     window.addEventListener('focus', refreshClock);
@@ -356,7 +341,7 @@ export default function App({team = null}) {
       });
     }
     let latest;
-    try { latest = readWorkspace(day); }
+    try { latest = preview.readWorkspace(day); }
     catch { throw new Error('Penyimpanan pratinjau tidak dapat dibaca. Coba muat ulang halaman.'); }
     const previous = tasks.find(task => task.id === taskId);
     const actual = latest.tasks.find(task => task.id === taskId);

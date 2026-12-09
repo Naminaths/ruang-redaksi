@@ -1,6 +1,7 @@
 import {fileURLToPath} from 'node:url';
 import {isAbsolute, join} from 'node:path';
 import {createApi, maxRequestBodySize, serverOrigins} from './api.js';
+import {allowsPreview} from '../src/preview-origin.js';
 import {openTeamDatabase} from './database.js';
 
 export function runtimeConfig(env) {
@@ -22,14 +23,16 @@ export function runtimeConfig(env) {
   return {port, origins, hostname, clientId};
 }
 
-export function siteHandler(api, dist = fileURLToPath(new URL('../dist/', import.meta.url)), checkDatabase) {
+export function siteHandler(api, dist = fileURLToPath(new URL('../dist/', import.meta.url)), checkDatabase, previewAllowed = false) {
   const files = new Map();
   for (const name of new Bun.Glob('**/*').scanSync({cwd: dist, onlyFiles: true})) {
+    if (!previewAllowed && /^assets[/\\\\]demo-workspace-/.test(name)) continue;
     files.set('/' + name.replaceAll('\\', '/'), Bun.file(join(dist, name)));
   }
   if (!files.has('/index.html')) throw new Error('Jalankan bun run build untuk menyiapkan dashboard.');
   return request => {
-    const path = new URL(request.url).pathname;
+    const url = new URL(request.url);
+    const path = url.pathname;
     if (path.startsWith('/api/')) return api(request);
     if (request.method !== 'GET' && request.method !== 'HEAD') return new Response(null, {status: 405});
     if (path === '/healthz' && checkDatabase) {
@@ -40,6 +43,12 @@ export function siteHandler(api, dist = fileURLToPath(new URL('../dist/', import
         status = 503;
       }
       return new Response(null, {status, headers: {'Cache-Control': 'no-store'}});
+    }
+    if (!previewAllowed && (path === '/' || path === '/index.html') &&
+        (url.searchParams.getAll('mode').includes('demo') || url.searchParams.has('anggota'))) {
+      url.searchParams.delete('mode', 'demo');
+      url.searchParams.delete('anggota');
+      return new Response(null, {status: 302, headers: {Location: '/' + url.search + '#', 'Cache-Control': 'no-store'}});
     }
     const file = files.get(path === '/' ? '/index.html' : path);
     if (!file) return new Response('Halaman tidak ditemukan.', {status: 404});
@@ -57,6 +66,6 @@ if (import.meta.main) {
   const db = openTeamDatabase();
   const api = createApi(db, {origins, clientId});
   const ready = db.query('SELECT 1 FROM sqlite_schema LIMIT 1');
-  Bun.serve({hostname, port, maxRequestBodySize, fetch: siteHandler(api, undefined, () => ready.get())});
+  Bun.serve({hostname, port, maxRequestBodySize, fetch: siteHandler(api, undefined, () => ready.get(), origins.every(allowsPreview))});
   console.log('Ruang Redaksi tersedia untuk ' + origins.join(' dan '));
 }

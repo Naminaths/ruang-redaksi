@@ -1,6 +1,7 @@
 import {expect, test} from 'bun:test';
 import {assignTask, decideProposal, submitProposal} from '../src/liputan.js';
-import {createTasks, updateTask} from '../src/model.js';
+import {updateTask} from '../src/model.js';
+import {createTasks} from '../src/demo-workspace.js';
 import {notificationsFor, markNotificationRead} from '../src/notifications.js';
 
 test('notifikasi mengikuti akses dan status baca terpisah untuk tiap profil', () => {

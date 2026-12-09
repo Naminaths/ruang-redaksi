@@ -38,6 +38,12 @@ try {
   assert.equal(home.status, 200);
   const asset = (await home.text()).match(/src="(\/assets\/[^"]+\.js)"/)?.[1];
   assert.ok(asset);
+  const legacy = await fetch('http://127.0.0.1:' + port + '/?mode=demo&anggota=widi', {headers:{Host:host}, redirect:'manual'});
+  assert.equal(legacy.status, 302);
+  assert.equal(legacy.headers.get('location'), '/#');
+  const demoAsset = entries.find(entry => /^dist\/assets\/demo-workspace-.*\.js$/.test(entry));
+  assert.ok(demoAsset, 'Modul contoh diperlukan untuk staging');
+  assert.equal((await get(demoAsset.slice(4))).status, 404);
   const js = await get(asset);
   assert.equal(js.status, 200);
   assert.match(js.headers.get('cache-control'), /immutable/);

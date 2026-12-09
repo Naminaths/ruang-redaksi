@@ -119,7 +119,7 @@ function ConnectedWorkspace({accountId, member, resetSession, openAdmin, logout}
     readIds:snapshot?.readIds ?? [], memberIds:snapshot?.memberIds ?? [], error, refresh, save, logout}}/>;
 }
 
-export default function TeamWorkspace() {
+export default function TeamWorkspace({previewAllowed = false}) {
   const [session, setSession] = useState(null);
   const [error, setError] = useState('');
   const [checking, setChecking] = useState(true);
@@ -232,7 +232,7 @@ export default function TeamWorkspace() {
             {session && <p role="status">Login Google belum dikonfigurasi. Hubungi pengelola Ruang Redaksi.</p>}
             <Button variant="outline" onClick={() => check()}><LogIn size={16}/>Coba lagi</Button>
           </div>}
-      <a className="team-demo-link" href="?mode=demo">Lihat demo dengan data contoh <ArrowRight size={16} aria-hidden="true"/></a>
+      {previewAllowed && <a className="team-demo-link" href="?mode=demo">Lihat demo dengan data contoh <ArrowRight size={16} aria-hidden="true"/></a>}
       <OfficeSignature/>
     </section>
   </main>;
