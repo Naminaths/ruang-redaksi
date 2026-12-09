@@ -71,7 +71,7 @@ test('hanya Admin melihat aktivitas tim, ringkasan global dan 30 peristiwa terba
     await write('goals',widi,{week:'2026-12-07',title:'Artikel pekanan',unit:'artikel',amount:2,note:'rahasia target'});
 
     const result = await get();
-    expect(result.summary).toEqual({pendingProposals:0,openTasks:1,publishedProducts:1});
+    expect(result.summary).toEqual({pendingProposals:0,openTasks:0,publishedProducts:1});
     expect(result.events.map(row => row.action)).toEqual([
       'memperbarui target pekanan','mencatat produk tayang','mengubah jadwal produk','menjadwalkan produk',
       'menyetujui hasil','mengirim hasil','meminta revisi','mengirim hasil','menyelesaikan hambatan',

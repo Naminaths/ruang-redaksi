@@ -5,6 +5,16 @@ export function publicationStatus(task, product) {
   return task.approvedVersion === product.version && task.version === product.version ? 'Siap terbit' : 'Terjadwal';
 }
 
+export function withPublicationStatus(task) {
+  if (task.kind !== 'naskah' || !['active', 'done'].includes(task.status) ||
+      !task.version || task.approvedVersion !== task.version) return task;
+
+  const products = task.products ?? [];
+  if (!products.some(product => product.version === task.version && product.published)) return task;
+  const status = products.every(product => product.published) ? 'done' : 'active';
+  return task.status === status ? task : {...task, status};
+}
+
 function validDate(value) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const date = new Date(value + 'T00:00:00Z');

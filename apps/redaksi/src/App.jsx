@@ -15,7 +15,7 @@ import Report from './Report.jsx';
 import Calendar from './Calendar.jsx';
 import Home from './Home.jsx';
 import TaskDetail from './TaskDetail.jsx';
-import {createTasks, members, shiftAgendaDate, todayWib, updateTask, visibleTasks} from './model.js';
+import {createTasks, members, replayTaskEvents, shiftAgendaDate, todayWib, updateTask, visibleTasks} from './model.js';
 
 const fullDate = new Intl.DateTimeFormat('id-ID', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta'});
 
@@ -30,8 +30,7 @@ function readWorkspace(day) {
   const stored = window.localStorage.getItem(key);
   if (stored === null) return {key, tasks: original, events: []};
   const events = JSON.parse(stored);
-  const tasks = events.reduce((current, event) =>
-    updateTask(current, event.actor, event.task, event.action, event.action === 'submit' && !event.text && event.link === undefined ? 'Kiriman lama tanpa ringkasan.' : event.text, event.manuscript, event.link, event.at ?? null), original);
+  const tasks = replayTaskEvents(original, events);
   return {key, tasks, events};
 }
 

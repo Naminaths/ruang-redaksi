@@ -1,5 +1,5 @@
 import {checkedManuscript} from './manuscript.js';
-import {changePublication} from './publication.js';
+import {changePublication, withPublicationStatus} from './publication.js';
 
 export const members = [
   { id: 'widi', name: 'Widi', role: 'Kepala Divisi' },
@@ -161,7 +161,22 @@ export function periodTasks(tasks, day, period) {
   return tasks.filter(task => inRange(task.due) || task.allocations?.some(inRange));
 }
 
-export function updateTask(tasks, actorId, taskId, action, text = '', manuscript, link = '', at = Date.now()) {
+export function updateTask(tasks, actorId, taskId, ...fields) {
+  const updated = applyTaskEvent(tasks, actorId, taskId, ...fields);
+  return updated.map(task => task.id === taskId ? withPublicationStatus(task) : task);
+}
+
+export function replayTaskEvents(original, events) {
+  // Older demo logs can include a later submission after the last product went live.
+  const tasks = events.reduce((current, event) => {
+    const text = event.action === 'submit' && !event.text && event.link === undefined
+      ? 'Kiriman lama tanpa ringkasan.' : event.text;
+    return applyTaskEvent(current, event.actor, event.task, event.action, text, event.manuscript, event.link, event.at ?? null);
+  }, original);
+  return tasks.map(withPublicationStatus);
+}
+
+function applyTaskEvent(tasks, actorId, taskId, action, text = '', manuscript, link = '', at = Date.now()) {
   const task = visibleTasks(tasks, actorId).find(item => item.id === taskId);
   if (!task) throw new Error('Tugas tidak tersedia untuk anggota ini.');
   if (action === 'publication') {

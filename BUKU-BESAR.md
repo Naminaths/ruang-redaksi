@@ -2,7 +2,7 @@
 
 Dokumen gabungan otomatis. Ringkasan arah disusun pada 16 November 2026 (Asia/Jakarta).
 
-Buku ini menyatukan **42 dokumen sumber**. Bagian awal berisi arah dan keputusan; bagian akhir menyimpan isi lengkap seluruh sumber, termasuk riwayat yang sudah diganti.
+Buku ini menyatukan **43 dokumen sumber**. Bagian awal berisi arah dan keputusan; bagian akhir menyimpan isi lengkap seluruh sumber, termasuk riwayat yang sudah diganti.
 
 Jangan mengedit hasil gabungan ini langsung. Ubah [arah proyek](docs/catatan/arah-proyek.md), tambahkan catatan di docs/catatan/, atau perbarui dokumen sumber, lalu jalankan bun run notes:sync. Saat bun run dev aktif, perubahan catatan digabung otomatis; bun run build juga melakukan sinkronisasi.
 
@@ -80,6 +80,8 @@ Pengguna menetapkan dashboard-tim.pandanganjogja.com di AWS EC2 dengan CloudPane
 
 Mulai 9 Desember 2026, perubahan pada main ditujukan ke staging setelah tes dan build. Rilis produksi memerlukan persetujuan Naminaths. Lihat [keputusan CI dan staging](docs/catatan/2026-12-09-ci-staging.md).
 
+Tugas naskah yang sudah disetujui kini otomatis selesai setelah seluruh produk tayang. Aturan ini menggantikan alur yang berhenti pada Naskah disetujui. Lihat [penyelesaian tugas setelah publikasi](docs/catatan/2026-12-09-status-tugas-terbit.md).
+
 ## Daftar sumber
 
 Sidik isi berubah ketika isi sumber berubah. Daftar dan salinan di bawah dibuat ulang dari berkas yang tersedia; tanggal berkas bukan bukti persetujuan atau verifikasi.
@@ -123,11 +125,12 @@ Sidik isi berubah ketika isi sumber berubah. Daftar dan salinan di bawah dibuat 
 | 35 | [docs/catatan/2026-12-08-smooth-tabs.md](docs/catatan/2026-12-08-smooth-tabs.md) | c2128facc538 |
 | 36 | [docs/catatan/2026-12-09-ci-staging.md](docs/catatan/2026-12-09-ci-staging.md) | a9f846a74fbf |
 | 37 | [docs/catatan/2026-12-09-kesiapan-produksi.md](docs/catatan/2026-12-09-kesiapan-produksi.md) | 1ca83f10974c |
-| 38 | [docs/catatan/arah-proyek.md](docs/catatan/arah-proyek.md) | d10556501485 |
-| 39 | [docs/concepts_brief.md](docs/concepts_brief.md) | b2da72becb3e |
-| 40 | [docs/google-kalender-reporter.md](docs/google-kalender-reporter.md) | 71b5a7b90251 |
-| 41 | [docs/produksi.md](docs/produksi.md) | 84514567adab |
-| 42 | [docs/staging.md](docs/staging.md) | 3a3cf27a9ddf |
+| 38 | [docs/catatan/2026-12-09-status-tugas-terbit.md](docs/catatan/2026-12-09-status-tugas-terbit.md) | fce102443742 |
+| 39 | [docs/catatan/arah-proyek.md](docs/catatan/arah-proyek.md) | 46cfdbf9f858 |
+| 40 | [docs/concepts_brief.md](docs/concepts_brief.md) | b2da72becb3e |
+| 41 | [docs/google-kalender-reporter.md](docs/google-kalender-reporter.md) | 71b5a7b90251 |
+| 42 | [docs/produksi.md](docs/produksi.md) | 84514567adab |
+| 43 | [docs/staging.md](docs/staging.md) | 3a3cf27a9ddf |
 
 ## Arsip lengkap catatan
 
@@ -2315,9 +2318,30 @@ Pengguna meminta peninjauan perubahan lokal serta commit dan push kode dan skrip
 
 </details>
 
-### 38. docs/catatan/arah-proyek.md
+### 38. docs/catatan/2026-12-09-status-tugas-terbit.md
 
-Sumber: [buka dokumen asli](docs/catatan/arah-proyek.md). Sidik isi: d10556501485.
+Sumber: [buka dokumen asli](docs/catatan/2026-12-09-status-tugas-terbit.md). Sidik isi: fce102443742.
+
+<details>
+<summary>Penyelesaian tugas setelah publikasi</summary>
+
+```markdown
+# Penyelesaian tugas setelah publikasi
+
+Pengguna melihat tugas Naskah lapak buku keliling masih berstatus Naskah disetujui setelah publikasi. Pengguna meminta status tugas menjadi Selesai.
+
+Aturan implementasi untuk beberapa kanal: tugas selesai ketika semua produk terjadwal sudah tayang dan setidaknya satu produk berasal dari versi terbaru yang disetujui. Menambahkan jadwal kanal baru membuka kembali tugas sampai produk tersebut tayang. Publikasi versi lama tetap tersedia dalam riwayat.
+
+Aturan ini berlaku untuk data demo dan ruang kerja tim, termasuk tugas yang sudah terbit sebelum perbaikan. Status ditentukan dari catatan tayang yang sudah tersimpan.
+
+Verifikasi lokal memakai database uji sementara. Seluruh 41 tes lulus, termasuk satu dan beberapa kanal, tugas lama, riwayat demo, serta hitungan tugas aktif Admin. Build dashboard dan pemeriksaan buku proyek juga berhasil.
+```
+
+</details>
+
+### 39. docs/catatan/arah-proyek.md
+
+Sumber: [buka dokumen asli](docs/catatan/arah-proyek.md). Sidik isi: 46cfdbf9f858.
 
 <details>
 <summary>Arah Ruang Redaksi</summary>
@@ -2388,11 +2412,13 @@ Logo resmi berpindah dari atas judul ke [bagian bawah navigasi desktop dan HP](2
 Pengguna menetapkan dashboard-tim.pandanganjogja.com di AWS EC2 dengan CloudPanel sebagai tujuan produksi Ruang Redaksi. Paket rilis memisahkan kode aplikasi dari data tim yang disimpan pada disk persisten. [Persiapan dan verifikasi produksi](2026-12-09-kesiapan-produksi.md)
 
 Mulai 9 Desember 2026, perubahan pada main ditujukan ke staging setelah tes dan build. Rilis produksi memerlukan persetujuan Naminaths. Lihat [keputusan CI dan staging](2026-12-09-ci-staging.md).
+
+Tugas naskah yang sudah disetujui kini otomatis selesai setelah seluruh produk tayang. Aturan ini menggantikan alur yang berhenti pada Naskah disetujui. Lihat [penyelesaian tugas setelah publikasi](2026-12-09-status-tugas-terbit.md).
 ```
 
 </details>
 
-### 39. docs/concepts_brief.md
+### 40. docs/concepts_brief.md
 
 Sumber: [buka dokumen asli](docs/concepts_brief.md). Sidik isi: b2da72becb3e.
 
@@ -2437,7 +2463,7 @@ The user chose current status when browsing earlier dates. Reconstructing status
 
 </details>
 
-### 40. docs/google-kalender-reporter.md
+### 41. docs/google-kalender-reporter.md
 
 Sumber: [buka dokumen asli](docs/google-kalender-reporter.md). Sidik isi: 71b5a7b90251.
 
@@ -2468,7 +2494,7 @@ Lihat [panduan otorisasi Google](https://developers.google.com/identity/oauth2/w
 
 </details>
 
-### 41. docs/produksi.md
+### 42. docs/produksi.md
 
 Sumber: [buka dokumen asli](docs/produksi.md). Sidik isi: 84514567adab.
 
@@ -2570,7 +2596,7 @@ Untuk pembaruan, simpan nama direktori rilis aktif dan snapshot data terlebih da
 
 </details>
 
-### 42. docs/staging.md
+### 43. docs/staging.md
 
 Sumber: [buka dokumen asli](docs/staging.md). Sidik isi: 3a3cf27a9ddf.
 

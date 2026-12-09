@@ -1,6 +1,7 @@
 import {createHash} from 'node:crypto';
 import {assignTask, decideProposal, submitProposal} from '../src/liputan.js';
 import {todayWib, updateTask, visibleTasks} from '../src/model.js';
+import {withPublicationStatus} from '../src/publication.js';
 import {notificationsFor} from '../src/notifications.js';
 import {initializeActivity, recordActivity} from './activity.js';
 
@@ -105,6 +106,16 @@ function goalData(data) {
 
 export function createWorkspace(db, {activeMemberIds}) {
   db.exec(schema);
+  // Older releases saved the publication record without closing the parent task.
+  db.transaction(() => {
+    const candidates = db.query(`SELECT id, body FROM editorial_tasks
+      WHERE json_extract(body, '$.status') = 'active'
+        AND json_array_length(body, '$.products') > 0`).all();
+    const finish = db.query("UPDATE editorial_tasks SET body = json_set(body, '$.status', 'done') WHERE id = ?");
+    for (const row of candidates) {
+      if (withPublicationStatus(JSON.parse(row.body)).status === 'done') finish.run(row.id);
+    }
+  }).immediate();
   initializeActivity(db);
   const allProposals = db.query('SELECT body FROM editorial_proposals ORDER BY at DESC, id');
   const allTasks = db.query('SELECT body FROM editorial_tasks ORDER BY rowid');

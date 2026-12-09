@@ -79,6 +79,20 @@ test('izin dan versi diperiksa lagi pada setiap perubahan hasil, publikasi, targ
   const task = (await read('widi')).rows[0].project.tasks[0];
   expect(task.submissions[0].review.author).toBe('widi');
   expect(task.products[0].channel).toBe('Website');
+  await save('widi', path, {action:'publication', status:'active', version:1, text:{
+    mode:'publish', id:'web', version:1, revision:1, date:'2020-01-01', url:'https://contoh.id/pasar',
+  }});
+  expect((await read('widi')).rows[0].project.tasks[0].status).toBe('done');
+  // A workspace saved before automatic completion still contains the old status.
+  db.run("UPDATE editorial_tasks SET body = json_set(body, '$.status', 'active') WHERE id = 'artikel'");
+  db.close();
+  openDatabase();
+  expect((await read('nayu')).rows[0].project.tasks[0].status).toBe('done');
+  expect((await call('nayu',path,submit)).status).toBe(409);
+  await save('widi',path,{action:'publication',status:'done',version:1,text:{
+    mode:'new',id:'ig',version:1,title:'Foto pasar',channel:'Instagram',format:'Foto',target:'2026-12-10',
+  }});
+  expect((await read('nayu')).rows[0].project.tasks[0].status).toBe('active');
   expect((await call('resti','/api/notifications/read',{id:'artikel:assign'})).status).toBe(404);
   await save('nayu','/api/notifications/read',{id:'artikel:assign'});
   expect((await read('nayu')).readIds).toEqual(['artikel:assign']);

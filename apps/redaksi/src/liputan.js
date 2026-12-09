@@ -1,3 +1,4 @@
+import {withPublicationStatus} from './publication.js';
 import {members} from './model.js';
 
 export function submitProposal(actor, title, reason) {
@@ -28,11 +29,16 @@ function database() {
   return connection;
 }
 
+function restoreProposal(row) {
+  if (!row?.project?.tasks) return row;
+  return {...row, project:{...row.project, tasks:row.project.tasks.map(withPublicationStatus)}};
+}
+
 export async function readProposals() {
   const db = await database();
   return new Promise((resolve,reject) => {
     const query = db.transaction('usulan').objectStore('usulan').getAll();
-    query.onsuccess = () => resolve(query.result.sort((a,b) => b.at-a.at));
+    query.onsuccess = () => resolve(query.result.map(restoreProposal).sort((a,b) => b.at-a.at));
     query.onerror = () => reject(query.error);
   });
 }
@@ -45,7 +51,7 @@ export async function saveProposal(id, change) {
     const query = store.get(id);
     let failure;
     query.onsuccess = () => {
-      try { store.put(change(query.result)); }
+      try { store.put(change(restoreProposal(query.result))); }
       catch (error) {failure=error;tx.abort();}
     };
     tx.oncomplete = resolve;
