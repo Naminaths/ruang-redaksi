@@ -2,7 +2,7 @@
 
 Dokumen gabungan otomatis. Ringkasan arah disusun pada 16 November 2026 (Asia/Jakarta).
 
-Buku ini menyatukan **40 dokumen sumber**. Bagian awal berisi arah dan keputusan; bagian akhir menyimpan isi lengkap seluruh sumber, termasuk riwayat yang sudah diganti.
+Buku ini menyatukan **42 dokumen sumber**. Bagian awal berisi arah dan keputusan; bagian akhir menyimpan isi lengkap seluruh sumber, termasuk riwayat yang sudah diganti.
 
 Jangan mengedit hasil gabungan ini langsung. Ubah [arah proyek](docs/catatan/arah-proyek.md), tambahkan catatan di docs/catatan/, atau perbarui dokumen sumber, lalu jalankan bun run notes:sync. Saat bun run dev aktif, perubahan catatan digabung otomatis; bun run build juga melakukan sinkronisasi.
 
@@ -78,6 +78,8 @@ Logo resmi berpindah dari atas judul ke [bagian bawah navigasi desktop dan HP](d
 
 Pengguna menetapkan dashboard-tim.pandanganjogja.com di AWS EC2 dengan CloudPanel sebagai tujuan produksi Ruang Redaksi. Paket rilis memisahkan kode aplikasi dari data tim yang disimpan pada disk persisten. [Persiapan dan verifikasi produksi](docs/catatan/2026-12-09-kesiapan-produksi.md)
 
+Mulai 9 Desember 2026, perubahan pada main ditujukan ke staging setelah tes dan build. Rilis produksi memerlukan persetujuan Naminaths. Lihat [keputusan CI dan staging](docs/catatan/2026-12-09-ci-staging.md).
+
 ## Daftar sumber
 
 Sidik isi berubah ketika isi sumber berubah. Daftar dan salinan di bawah dibuat ulang dari berkas yang tersedia; tanggal berkas bukan bukti persetujuan atau verifikasi.
@@ -119,11 +121,13 @@ Sidik isi berubah ketika isi sumber berubah. Daftar dan salinan di bawah dibuat 
 | 33 | [docs/catatan/2026-12-08-rancangan-editor-tiptap.md](docs/catatan/2026-12-08-rancangan-editor-tiptap.md) | 3c3341003f55 |
 | 34 | [docs/catatan/2026-12-08-ruang-kerja-tim.md](docs/catatan/2026-12-08-ruang-kerja-tim.md) | 267608a3542f |
 | 35 | [docs/catatan/2026-12-08-smooth-tabs.md](docs/catatan/2026-12-08-smooth-tabs.md) | c2128facc538 |
-| 36 | [docs/catatan/2026-12-09-kesiapan-produksi.md](docs/catatan/2026-12-09-kesiapan-produksi.md) | 1ca83f10974c |
-| 37 | [docs/catatan/arah-proyek.md](docs/catatan/arah-proyek.md) | feef22d688d7 |
-| 38 | [docs/concepts_brief.md](docs/concepts_brief.md) | b2da72becb3e |
-| 39 | [docs/google-kalender-reporter.md](docs/google-kalender-reporter.md) | 71b5a7b90251 |
-| 40 | [docs/produksi.md](docs/produksi.md) | 84514567adab |
+| 36 | [docs/catatan/2026-12-09-ci-staging.md](docs/catatan/2026-12-09-ci-staging.md) | b80aaa7ad1e8 |
+| 37 | [docs/catatan/2026-12-09-kesiapan-produksi.md](docs/catatan/2026-12-09-kesiapan-produksi.md) | 1ca83f10974c |
+| 38 | [docs/catatan/arah-proyek.md](docs/catatan/arah-proyek.md) | d10556501485 |
+| 39 | [docs/concepts_brief.md](docs/concepts_brief.md) | b2da72becb3e |
+| 40 | [docs/google-kalender-reporter.md](docs/google-kalender-reporter.md) | 71b5a7b90251 |
+| 41 | [docs/produksi.md](docs/produksi.md) | 84514567adab |
+| 42 | [docs/staging.md](docs/staging.md) | 3a3cf27a9ddf |
 
 ## Arsip lengkap catatan
 
@@ -2233,7 +2237,26 @@ Uji browser memakai desktop selebar 999 piksel dan emulasi HP selebar 320 serta 
 
 </details>
 
-### 36. docs/catatan/2026-12-09-kesiapan-produksi.md
+### 36. docs/catatan/2026-12-09-ci-staging.md
+
+Sumber: [buka dokumen asli](docs/catatan/2026-12-09-ci-staging.md). Sidik isi: b80aaa7ad1e8.
+
+<details>
+<summary>GitHub Actions dan staging Ruang Redaksi</summary>
+
+```markdown
+# GitHub Actions dan staging Ruang Redaksi
+
+Pengguna meminta tes dan build untuk setiap pull request serta deployment otomatis ke staging setelah merge ke main. Produksi memerlukan persetujuan pengguna.
+
+Pengguna menyetujui subdomain staging-dashboard-tim pada EC2 yang sama dengan akun Linux, layanan, database dan kredensial deploy tersendiri. Pengguna menyetujui DNS staging, penambahan origin Google dan publikasi perubahan workflow di repository publik yang sekarang digunakan.
+
+Workflow, penerima paket dan pemasang layanan disiapkan pada branch codex/ci-staging. DNS dan origin staging sudah disimpan. Konfigurasi dan cara memeriksa hasil rilis tersedia di docs/staging.md dan riwayat GitHub Actions.
+```
+
+</details>
+
+### 37. docs/catatan/2026-12-09-kesiapan-produksi.md
 
 Sumber: [buka dokumen asli](docs/catatan/2026-12-09-kesiapan-produksi.md). Sidik isi: 1ca83f10974c.
 
@@ -2290,9 +2313,9 @@ Pengguna meminta peninjauan perubahan lokal serta commit dan push kode dan skrip
 
 </details>
 
-### 37. docs/catatan/arah-proyek.md
+### 38. docs/catatan/arah-proyek.md
 
-Sumber: [buka dokumen asli](docs/catatan/arah-proyek.md). Sidik isi: feef22d688d7.
+Sumber: [buka dokumen asli](docs/catatan/arah-proyek.md). Sidik isi: d10556501485.
 
 <details>
 <summary>Arah Ruang Redaksi</summary>
@@ -2361,11 +2384,13 @@ Tab browser Ruang Redaksi memakai [huruf P dari logo resmi Pandangan Jogja](2026
 Logo resmi berpindah dari atas judul ke [bagian bawah navigasi desktop dan HP](2026-12-08-logo-pandangan-jogja.md#posisi-logo-dalam-navigasi). Pada [halaman login dan Beranda Admin](2026-12-08-logo-pandangan-jogja.md#posisi-logo-pada-login-dan-beranda-admin), logo diletakkan di bawah konten dengan perataan dan ukuran yang sama.
 
 Pengguna menetapkan dashboard-tim.pandanganjogja.com di AWS EC2 dengan CloudPanel sebagai tujuan produksi Ruang Redaksi. Paket rilis memisahkan kode aplikasi dari data tim yang disimpan pada disk persisten. [Persiapan dan verifikasi produksi](2026-12-09-kesiapan-produksi.md)
+
+Mulai 9 Desember 2026, perubahan pada main ditujukan ke staging setelah tes dan build. Rilis produksi memerlukan persetujuan Naminaths. Lihat [keputusan CI dan staging](2026-12-09-ci-staging.md).
 ```
 
 </details>
 
-### 38. docs/concepts_brief.md
+### 39. docs/concepts_brief.md
 
 Sumber: [buka dokumen asli](docs/concepts_brief.md). Sidik isi: b2da72becb3e.
 
@@ -2410,7 +2435,7 @@ The user chose current status when browsing earlier dates. Reconstructing status
 
 </details>
 
-### 39. docs/google-kalender-reporter.md
+### 40. docs/google-kalender-reporter.md
 
 Sumber: [buka dokumen asli](docs/google-kalender-reporter.md). Sidik isi: 71b5a7b90251.
 
@@ -2441,7 +2466,7 @@ Lihat [panduan otorisasi Google](https://developers.google.com/identity/oauth2/w
 
 </details>
 
-### 40. docs/produksi.md
+### 41. docs/produksi.md
 
 Sumber: [buka dokumen asli](docs/produksi.md). Sidik isi: 84514567adab.
 
@@ -2540,5 +2565,37 @@ Uji pemulihan pada salinan di lokasi terpisah. Untuk pemulihan produksi, hentika
 
 Untuk pembaruan, simpan nama direktori rilis aktif dan snapshot data terlebih dahulu. Ekstrak paket terverifikasi ke direktori rilis baru, alihkan symlink `current`, lalu jalankan `sudo systemctl restart ruang-redaksi`. Verifikasi kembali health dan akses tim. Jika perlu kembali, arahkan `current` ke rilis sebelumnya. Jika skema data sudah tidak kompatibel, lakukan pemulihan terencana dari cadangan sebelum pembaruan dengan mempertimbangkan kiriman baru sejak saat itu.
 ````
+
+</details>
+
+### 42. docs/staging.md
+
+Sumber: [buka dokumen asli](docs/staging.md). Sidik isi: 3a3cf27a9ddf.
+
+<details>
+<summary>Staging Ruang Redaksi</summary>
+
+```markdown
+# Staging Ruang Redaksi
+
+Buka [dashboard staging](https://staging-dashboard-tim.pandanganjogja.com) untuk menguji perubahan sebelum mengajukan rilis produksi.
+
+| Peristiwa | Hasil |
+| --- | --- |
+| Pull request dibuka atau diperbarui | GitHub Actions memasang dependensi dari bun.lock, menjalankan tes, membangun aplikasi dan menguji paket rilis beserta pencadangan. |
+| Perubahan masuk ke main | Setelah pemeriksaan lulus, Actions mengirim paket teruji ke staging. Job memeriksa HTTPS, kesehatan server dan inisialisasi login Google. |
+| Rilis produksi | Pemilik Naminaths memberi persetujuan terpisah. Operator menggunakan prosedur rilis produksi. |
+
+Staging menjalankan layanan `ruang-redaksi-staging.service` sebagai `rr-stage` pada loopback port 4440. SQLite tersimpan di `/var/lib/ruang-redaksi-staging/team.sqlite` dan bertahan saat rilis diganti. Akun dan peran uji dikelola di staging.
+
+## Memasang ulang staging
+
+1. Siapkan DNS A staging menuju EC2, reverse proxy CloudPanel ke `http://127.0.0.1:4440`, sertifikat HTTPS dan JavaScript origin staging pada klien Google.
+2. Pada server dengan Bun di `/usr/local/bin/bun`, jalankan `sudo bash deploy/staging/install.sh /jalur/kunci-publik-staging.pub CLIENT_ID_WEB` dari commit yang sudah diperiksa. Skrip memasang akun Linux, perintah SSH terbatas, izin restart dan unit khusus staging.
+3. Di GitHub atur variabel repository `GOOGLE_WEB_CLIENT_ID`. Dalam environment `staging` yang dibatasi ke main, simpan secret `STAGING_SSH_KEY` dan variabel `STAGING_KNOWN_HOSTS`. Ambil kunci host publik langsung dari konsol EC2 yang tepercaya.
+4. Jalankan ulang workflow pada main. Periksa kedua job di tab Actions. Jika pemeriksaan lokal sesudah restart gagal, penerima mengembalikan paket sebelumnya bila tersedia. Pemulihan paket menggunakan database staging yang sama. Periksa log dengan `journalctl -u ruang-redaksi-staging.service`.
+
+Environment GitHub `production` menetapkan Naminaths sebagai reviewer. Workflow ini hanya memiliki jalur deploy ke staging.
+```
 
 </details>

@@ -1,0 +1,81 @@
+name: Ruang Redaksi
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Tes dan build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      VITE_GOOGLE_CALENDAR_CLIENT_ID: ${{ vars.GOOGLE_WEB_CLIENT_ID || (github.event_name == 'pull_request' && 'ci.apps.googleusercontent.com') || '' }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: 1.4.4
+      - run: bun install --cwd apps/redaksi --frozen-lockfile
+      - run: bun run release
+      - name: Simpan paket teruji
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: ruang-redaksi-${{ github.sha }}
+          path: artifacts/ruang-redaksi-*.tar.gz*
+          if-no-files-found: error
+          retention-days: 14
+
+  staging:
+    name: Deploy staging
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    environment:
+      name: staging
+      url: https://staging-dashboard-tim.pandanganjogja.com
+    concurrency:
+      group: ruang-redaksi-staging
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: ruang-redaksi-${{ github.sha }}
+          path: paket
+      - name: Kirim paket ke layanan staging
+        working-directory: paket
+        env:
+          DEPLOY_KEY: ${{ secrets.STAGING_SSH_KEY }}
+          KNOWN_HOSTS: ${{ vars.STAGING_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          umask 077
+          key=$(mktemp)
+          hosts=$(mktemp)
+          trap 'rm -f "$key" "$hosts"' EXIT
+          printf '%s\n' "$DEPLOY_KEY" > "$key"
+          unset DEPLOY_KEY
+          printf '%s\n' "$KNOWN_HOSTS" > "$hosts"
+          archives=(ruang-redaksi-*.tar.gz)
+          [[ ${#archives[@]} -eq 1 && -f "${archives[0]}" ]]
+          sha256sum --check "${archives[0]}.sha256"
+          digest=$(sha256sum "${archives[0]}" | cut -d' ' -f1)
+          ssh -T -i "$key" -o BatchMode=yes -o IdentitiesOnly=yes -o ConnectTimeout=15 \
+            -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$hosts" \
+            rr-stage-deploy@52.65.81.160 "stage $GITHUB_RUN_ID $GITHUB_SHA $digest" < "${archives[0]}"
+      - name: Periksa staging melalui HTTPS
+        run: |
+          set -euo pipefail
+          origin=https://staging-dashboard-tim.pandanganjogja.com
+          curl --fail --silent --show-error --retry 3 --max-time 15 "$origin/healthz"
+          curl --fail --silent --show-error --max-time 15 "$origin/api/session" |
+            jq -e '.account == null and (.nonce | type == "string" and length > 0) and (.clientId | endswith(".apps.googleusercontent.com"))' >/dev/null
