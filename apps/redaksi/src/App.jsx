@@ -70,7 +70,7 @@ function NavLinks({items, selected, go}) {
   </LayoutGroup></LazyMotion>;
 }
 
-function OfficeLogo() {
+export function OfficeLogo() {
   return <span className="office-logo"><img src={officeLogo} alt="Pandangan Jogja" width="1080" height="1080"/></span>;
 }
 
