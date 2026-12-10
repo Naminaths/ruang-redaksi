@@ -1,0 +1,183 @@
+.workdesk-entry {
+  --desk-ink: #15313a;
+  --desk-muted: #4c636d;
+  --desk-accent: #0b615c;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(24px, 4vw, 68px);
+  color: var(--desk-ink);
+  background:
+    radial-gradient(ellipse at 4% 10%, #e2efe5 1%, transparent 53%),
+    radial-gradient(ellipse at 94% 7%, #edf3fa 2%, transparent 50%),
+    radial-gradient(ellipse at 82% 100%, #e8e7f0 3%, transparent 54%),
+    linear-gradient(150deg, #f4f8f4 10%, #edf4f3 53%, #f6f3ef);
+}
+.workdesk-card {
+  display: grid;
+  width: min(100%, 1120px);
+  min-width: 0;
+  min-height: clamp(532px, 44vw, 612px);
+  grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
+  grid-template-rows: 1fr auto auto 1fr;
+  padding: 16px;
+  border-radius: 24px;
+  background: white;
+  box-shadow: 0 0 0 1px #213c3911, 0 3px 6px -4px #243e3c1a, 0 22px 64px -30px #193e4045;
+}
+.workdesk-brand {
+  grid-area: 2 / 1;
+  justify-self: center;
+  margin-block-end: 16px;
+}
+.workdesk-brand .office-logo { width: 125px; }
+.workdesk-actions {
+  grid-area: 3 / 1;
+  justify-self: center;
+  width: min(calc(100% - 48px), 360px);
+  min-width: 0;
+}
+.workdesk-step h1 {
+  margin: 0;
+  color: var(--desk-ink);
+  font-size: clamp(2rem, 2.8vw, 2.3rem);
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -.038em;
+  text-align: center;
+  text-wrap: balance;
+}
+.workdesk-step h1:focus { outline: none; }
+.workdesk-choices, .workdesk-login-actions {
+  display: grid;
+  gap: 12px;
+  margin-block-start: 34px;
+}
+.workdesk-choice {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 84px;
+  gap: 14px;
+  padding: 14px 17px;
+  color: var(--desk-ink);
+  background-color: white;
+  border: 1px solid #d6e2e0;
+  border-radius: 14px;
+  text-align: start;
+  transition: border-color 150ms, background-color 150ms, box-shadow 150ms;
+}
+.workdesk-choice-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 42px;
+  height: 44px;
+  color: #175d54;
+  background: #e7f2eb;
+  border-radius: 11px;
+}
+.workdesk-choice[data-choice="studio"] .workdesk-choice-icon { color: #486680; background: #eaf0f9; }
+.workdesk-choice-icon svg { width: 21px; height: 21px; stroke-width: 1.65; }
+.workdesk-choice-copy { display: grid; gap: 2px; min-width: 0; }
+.workdesk-choice-copy strong { font-size: 1.125rem; line-height: 1.32; font-weight: 650; }
+.workdesk-choice-copy small { font-size: 1rem; line-height: 1.4; color: var(--desk-muted); }
+.workdesk-arrow {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-inline-start: auto;
+  color: #475e63;
+}
+.workdesk-arrow svg { width: 100%; height: 100%; }
+.workdesk-entry :is(button, a):focus-visible {
+  outline: 3px solid #246c8a;
+  outline-offset: 3px;
+}
+.workdesk-choice:focus-visible { border-color: var(--desk-accent); background-color: #f5faf8; }
+.workdesk-scene {
+  grid-area: 1 / 2 / -1 / 3;
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 15px;
+  background: linear-gradient(125deg, #e0f5e9, #e5f3fc 58%, #efedf9);
+}
+.workdesk-image, .workdesk-light { position: absolute; inset: 0; width: 100%; height: 100%; }
+.workdesk-image { display: block; object-fit: cover; object-position: center; }
+.workdesk-light { opacity: 0; pointer-events: none; }
+.workdesk-light[data-light="redaksi"] {
+  background: radial-gradient(ellipse at 25% 55%, #fff4bc66, #fff7dc12 32%, transparent 62%), linear-gradient(100deg, transparent 52%, #193e3c29);
+}
+.workdesk-light[data-light="studio"] {
+  background: radial-gradient(ellipse at 78% 48%, #f5f9ff77, #f3faff12 32%, transparent 62%), linear-gradient(260deg, transparent 52%, #193e3c29);
+}
+.workdesk-login-actions { justify-items: center; }
+.workdesk-login-actions p { margin: 0; color: var(--desk-muted); text-align: center; }
+.workdesk-login-actions .team-retry { justify-items: center; }
+.workdesk-entry .team-google { justify-self: center; min-width: 0; }
+.workdesk-google, .workdesk-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.workdesk-google { width: 100%; border: 1px solid var(--desk-accent); background: var(--desk-accent); color: white; }
+.workdesk-google svg { width: 23px; height: 23px; padding: 3px; border-radius: 50%; background: white; }
+.workdesk-back { color: var(--desk-muted); background: transparent; border: 0; }
+.workdesk-back svg { width: 18px; height: 18px; }
+@media (hover: hover) {
+  .workdesk-choice:hover { border-color: #82aaa1; background-color: #f6fbf8; box-shadow: 0 4px 12px #0f494809; }
+  .workdesk-choice[data-choice="studio"]:hover { border-color: #91a6c4; background-color: #f7f9fc; }
+  .workdesk-back:hover { background: #f1f7f4; color: var(--desk-accent); }
+  .workdesk-google:hover { background: #0a5551; }
+}
+@media (max-width: 959px) {
+  .workdesk-card {
+    width: min(100%, 560px);
+    min-height: auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    grid-template-areas: "brand" "actions" "scene";
+  }
+  .workdesk-brand { grid-area: brand; margin-block-start: 28px; }
+  .workdesk-actions { grid-area: actions; margin-block-end: 32px; }
+  .workdesk-scene { grid-area: scene; height: clamp(180px, 32vw, 245px); }
+  .workdesk-step h1 { font-size: 2.1rem; }
+}
+@media (max-width: 599px) {
+  .workdesk-entry { padding: 16px; }
+  .workdesk-card {
+    grid-template-areas: "brand" "scene" "actions";
+    padding: 22px 0;
+    border-radius: 21px;
+  }
+  .workdesk-brand { margin: 0 0 14px; }
+  .workdesk-brand .office-logo { width: 112px; }
+  .workdesk-scene { height: clamp(120px, min(42vw, 22svh), 205px); margin: 0 12px 18px; }
+  .workdesk-actions { width: calc(100% - 40px); margin: 0; }
+  .workdesk-step h1 { font-size: 1.75rem; line-height: 1.14; }
+  .workdesk-choices, .workdesk-login-actions { margin-block-start: 20px; }
+  .workdesk-choice { min-height: 76px; gap: 12px; padding: 11px 12px; }
+  .workdesk-choice-icon { width: 38px; height: 40px; }
+  .workdesk-card[data-step="login"] { grid-template-areas: "brand" "actions"; grid-template-rows: auto auto; }
+  .workdesk-card[data-step="login"] .workdesk-scene { display: none; }
+}
+@media (max-width: 359px) {
+  .workdesk-actions { width: calc(100% - 28px); }
+  .workdesk-choice { gap: 8px; padding: 10px; }
+  .workdesk-choice-icon { width: 32px; height: 36px; border-radius: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .workdesk-choice { transition: none; }
+}
