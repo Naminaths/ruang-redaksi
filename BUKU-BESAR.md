@@ -2,7 +2,7 @@
 
 Dokumen gabungan otomatis. Ringkasan arah disusun pada 16 November 2026 (Asia/Jakarta).
 
-Buku ini menyatukan **45 dokumen sumber**. Bagian awal berisi arah dan keputusan; bagian akhir menyimpan isi lengkap seluruh sumber, termasuk riwayat yang sudah diganti.
+Buku ini menyatukan **46 dokumen sumber**. Bagian awal berisi arah dan keputusan; bagian akhir menyimpan isi lengkap seluruh sumber, termasuk riwayat yang sudah diganti.
 
 Jangan mengedit hasil gabungan ini langsung. Ubah [arah proyek](docs/catatan/arah-proyek.md), tambahkan catatan di docs/catatan/, atau perbarui dokumen sumber, lalu jalankan bun run notes:sync. Saat bun run dev aktif, perubahan catatan digabung otomatis; bun run build juga melakukan sinkronisasi.
 
@@ -90,6 +90,8 @@ Halaman masuk kini diawali pilihan Dashboard Redaksi atau Dashboard Studio sebel
 
 Dashboard Studio menggunakan jalur /studio/ di domain bersama. Uji penerapan dilakukan di staging. [Keputusan alamat Studio](docs/catatan/2026-12-09-logo-login.md)
 
+10 Desember 2026. Pengguna menyetujui portal Meja Kerja Pandangan Jogja untuk staging dan mengoreksi posisi ilustrasi pada pemilih di HP. Urutan yang disetujui adalah logo, ilustrasi, judul, lalu pilihan Redaksi dan Studio. [Portal Meja Kerja di staging](docs/catatan/2026-12-10-portal-meja-kerja-staging.md)
+
 ## Daftar sumber
 
 Sidik isi berubah ketika isi sumber berubah. Daftar dan salinan di bawah dibuat ulang dari berkas yang tersedia; tanggal berkas bukan bukti persetujuan atau verifikasi.
@@ -136,11 +138,12 @@ Sidik isi berubah ketika isi sumber berubah. Daftar dan salinan di bawah dibuat 
 | 38 | [docs/catatan/2026-12-09-logo-login.md](docs/catatan/2026-12-09-logo-login.md) | 4df0e8bfdf4c |
 | 39 | [docs/catatan/2026-12-09-produksi-tanpa-demo.md](docs/catatan/2026-12-09-produksi-tanpa-demo.md) | 82c53f6f6c0a |
 | 40 | [docs/catatan/2026-12-09-status-tugas-terbit.md](docs/catatan/2026-12-09-status-tugas-terbit.md) | fce102443742 |
-| 41 | [docs/catatan/arah-proyek.md](docs/catatan/arah-proyek.md) | ad419c75eacf |
-| 42 | [docs/concepts_brief.md](docs/concepts_brief.md) | b2da72becb3e |
-| 43 | [docs/google-kalender-reporter.md](docs/google-kalender-reporter.md) | 71b5a7b90251 |
-| 44 | [docs/produksi.md](docs/produksi.md) | b965bea763ef |
-| 45 | [docs/staging.md](docs/staging.md) | 3a3cf27a9ddf |
+| 41 | [docs/catatan/2026-12-10-portal-meja-kerja-staging.md](docs/catatan/2026-12-10-portal-meja-kerja-staging.md) | 272a7cf1456d |
+| 42 | [docs/catatan/arah-proyek.md](docs/catatan/arah-proyek.md) | 02396b84236f |
+| 43 | [docs/concepts_brief.md](docs/concepts_brief.md) | b2da72becb3e |
+| 44 | [docs/google-kalender-reporter.md](docs/google-kalender-reporter.md) | 71b5a7b90251 |
+| 45 | [docs/produksi.md](docs/produksi.md) | b965bea763ef |
+| 46 | [docs/staging.md](docs/staging.md) | 3a3cf27a9ddf |
 
 ## Arsip lengkap catatan
 
@@ -2387,9 +2390,30 @@ Verifikasi lokal memakai database uji sementara. Seluruh 41 tes lulus, termasuk 
 
 </details>
 
-### 41. docs/catatan/arah-proyek.md
+### 41. docs/catatan/2026-12-10-portal-meja-kerja-staging.md
 
-Sumber: [buka dokumen asli](docs/catatan/arah-proyek.md). Sidik isi: ad419c75eacf.
+Sumber: [buka dokumen asli](docs/catatan/2026-12-10-portal-meja-kerja-staging.md). Sidik isi: 272a7cf1456d.
+
+<details>
+<summary>Portal Meja Kerja Pandangan Jogja di staging</summary>
+
+```markdown
+# Portal Meja Kerja Pandangan Jogja di staging
+
+## Keputusan pengguna
+
+Pengguna menyetujui mockup desktop dan HP serta meminta penerapan pertama di staging dengan animasi GSAP dan Motion. Pada pemilih dashboard di HP, ilustrasi harus berada langsung di bawah logo Pandangan Jogja, sebelum judul dan kedua pilihan. Ini menggantikan penempatan ilustrasi di bawah pilihan pada mockup yang ditinjau. Komposisi dua kolom pada desktop tetap menjadi acuan.
+
+## Ruang lingkup uji
+
+Periksa urutan logo, gambar, judul dan pilihan pada HP, navigasi keyboard, preferensi kurangi gerakan, serta tata letak desktop. Uji login Google dari portal staging hingga beranda Redaksi dan Studio masing-masing. Penggunaan data dan akses mengikuti layanan staging masing-masing.
+```
+
+</details>
+
+### 42. docs/catatan/arah-proyek.md
+
+Sumber: [buka dokumen asli](docs/catatan/arah-proyek.md). Sidik isi: 02396b84236f.
 
 <details>
 <summary>Arah Ruang Redaksi</summary>
@@ -2470,11 +2494,13 @@ Pada kartu masuk, keputusan 9 Desember menggantikan posisi logo di footer tangga
 Halaman masuk kini diawali pilihan Dashboard Redaksi atau Dashboard Studio sebelum login Google masing-masing. [Pilihan dashboard](2026-12-09-logo-login.md#pilih-dashboard)
 
 Dashboard Studio menggunakan jalur /studio/ di domain bersama. Uji penerapan dilakukan di staging. [Keputusan alamat Studio](2026-12-09-logo-login.md)
+
+10 Desember 2026. Pengguna menyetujui portal Meja Kerja Pandangan Jogja untuk staging dan mengoreksi posisi ilustrasi pada pemilih di HP. Urutan yang disetujui adalah logo, ilustrasi, judul, lalu pilihan Redaksi dan Studio. [Portal Meja Kerja di staging](2026-12-10-portal-meja-kerja-staging.md)
 ```
 
 </details>
 
-### 42. docs/concepts_brief.md
+### 43. docs/concepts_brief.md
 
 Sumber: [buka dokumen asli](docs/concepts_brief.md). Sidik isi: b2da72becb3e.
 
@@ -2519,7 +2545,7 @@ The user chose current status when browsing earlier dates. Reconstructing status
 
 </details>
 
-### 43. docs/google-kalender-reporter.md
+### 44. docs/google-kalender-reporter.md
 
 Sumber: [buka dokumen asli](docs/google-kalender-reporter.md). Sidik isi: 71b5a7b90251.
 
@@ -2550,7 +2576,7 @@ Lihat [panduan otorisasi Google](https://developers.google.com/identity/oauth2/w
 
 </details>
 
-### 44. docs/produksi.md
+### 45. docs/produksi.md
 
 Sumber: [buka dokumen asli](docs/produksi.md). Sidik isi: b965bea763ef.
 
@@ -2652,7 +2678,7 @@ Untuk pembaruan, simpan nama direktori rilis aktif dan snapshot data terlebih da
 
 </details>
 
-### 45. docs/staging.md
+### 46. docs/staging.md
 
 Sumber: [buka dokumen asli](docs/staging.md). Sidik isi: 3a3cf27a9ddf.
 

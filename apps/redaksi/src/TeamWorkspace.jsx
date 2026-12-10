@@ -1,6 +1,6 @@
 import {useCallback, useEffect, useRef, useState} from 'react';
-import {ArrowRight, Newspaper, Video} from 'lucide-react';
-import App, {Brand, OfficeLogo, OfficeSignature} from './App.jsx';
+import PortalLogin from './PortalLogin.jsx';
+import App, {Brand, OfficeSignature} from './App.jsx';
 import AccessAdmin, {TeamAccessPanel} from './AccessAdmin.jsx';
 import AdminHome from './AdminHome.jsx';
 import {Button} from './components/ui/button';
@@ -124,9 +124,8 @@ export default function TeamWorkspace({previewAllowed = false}) {
   const [error, setError] = useState('');
   const [checking, setChecking] = useState(true);
   const [signingIn, setSigningIn] = useState(false);
-  const [destination, setDestination] = useState('');
   const localPreview = ['127.0.0.1', 'localhost', '[::1]'].includes(window.location.hostname);
-  const studioUrl = localPreview ? 'http://127.0.0.1:4427/studio/' : '/studio/';
+  const localStudioUrl = localPreview ? 'http://127.0.0.1:4427/studio/' : null;
   const [route, setRoute] = useState(() => window.location.hash);
   const pending = useRef(false);
   const revision = useRef(0);
@@ -222,18 +221,8 @@ export default function TeamWorkspace({previewAllowed = false}) {
       <OfficeSignature/>
     </section>
   </main>;
-  return <main className="team-entry">
-    <section className="team-login" aria-labelledby="team-title">
-      <header className="team-signin-heading">
-        <OfficeLogo/>
-        <h1 id="team-title">{destination === 'redaksi' ? 'Masuk ke Dashboard Redaksi' : 'Masuk ke ruang kerja'}</h1>
-      </header>
-      {!destination ? <nav className="team-destinations" aria-label="Pilih dashboard">
-        <Button onClick={() => setDestination('redaksi')}><Newspaper/>Dashboard Redaksi<ArrowRight/></Button>
-        {studioUrl ? <a href={studioUrl}><Video/>Dashboard Studio<ArrowRight/></a>
-          : <Button variant="outline" onClick={() => setDestination('studio')}><Video/>Dashboard Studio<ArrowRight/></Button>}
-      </nav> : <>
-      {destination === 'studio' ? <p role="status">Alamat masuk Studio belum tersedia.</p> : <div className="team-redaksi-signin">
+  return <PortalLogin localStudioUrl={localStudioUrl} previewAllowed={previewAllowed} signingIn={signingIn}>
+    <div className="team-redaksi-signin">
       {error && <p className="team-signin-error" role="alert">{error}</p>}
       {checking || signingIn ? <p role="status">{signingIn ? 'Memeriksa akun Google…' : 'Memeriksa sesi…'}</p>
         : session?.clientId && session?.nonce
@@ -243,10 +232,6 @@ export default function TeamWorkspace({previewAllowed = false}) {
             {localPreview && <a href="https://dashboard-tim.pandanganjogja.com/">Buka login Redaksi produksi</a>}
             <Button variant="outline" onClick={() => check()}>Coba lagi</Button>
           </div>}
-      </div>}
-      <Button variant="ghost" onClick={() => setDestination('')}>Kembali pilih dashboard</Button>
-      </>}
-      {previewAllowed && <a className="team-demo-link" href="?mode=demo">Lihat demo dengan data contoh <ArrowRight size={16} aria-hidden="true"/></a>}
-    </section>
-  </main>;
+    </div>
+  </PortalLogin>;
 }

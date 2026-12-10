@@ -73,3 +73,5 @@ Pada kartu masuk, keputusan 9 Desember menggantikan posisi logo di footer tangga
 Halaman masuk kini diawali pilihan Dashboard Redaksi atau Dashboard Studio sebelum login Google masing-masing. [Pilihan dashboard](2026-12-09-logo-login.md#pilih-dashboard)
 
 Dashboard Studio menggunakan jalur /studio/ di domain bersama. Uji penerapan dilakukan di staging. [Keputusan alamat Studio](2026-12-09-logo-login.md)
+
+10 Desember 2026. Pengguna menyetujui portal Meja Kerja Pandangan Jogja untuk staging dan mengoreksi posisi ilustrasi pada pemilih di HP. Urutan yang disetujui adalah logo, ilustrasi, judul, lalu pilihan Redaksi dan Studio. [Portal Meja Kerja di staging](2026-12-10-portal-meja-kerja-staging.md)
