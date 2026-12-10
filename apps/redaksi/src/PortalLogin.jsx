@@ -3,6 +3,7 @@ import {ArrowLeft, ArrowRight, Newspaper, Video} from 'lucide-react';
 import {gsap} from 'gsap';
 import {motion, useReducedMotion} from 'motion/react';
 import {OfficeLogo} from './App.jsx';
+import deskImage from './assets/meja-kerja.webp';
 import './desk-login.css';
 
 const desks = [
@@ -132,7 +133,7 @@ export default function PortalLogin({localStudioUrl, previewAllowed, signingIn, 
     <article ref={card} className="workdesk-card" data-step={selected ? 'login' : 'choose'} data-workspace={selected || undefined} aria-labelledby="workdesk-title">
       <div className="workdesk-brand"><OfficeLogo/></div>
       <div ref={scene} className="workdesk-scene" aria-hidden="true">
-        <img className="workdesk-image" src="/images/meja-kerja.webp" alt=""/>
+        <img className="workdesk-image" src={deskImage} alt=""/>
         {desks.map(({id}) => <span key={id} className="workdesk-light" data-light={id}/>)}
       </div>
       <section className="workdesk-actions">
